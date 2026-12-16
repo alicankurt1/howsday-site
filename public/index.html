@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Howsday: close the day with one touch</title>
+<meta name="description" content="Was it good or was it hard? Touch once each evening and your day becomes a light in the sky. Coming soon to the App Store.">
+<meta name="theme-color" content="#060912">
+<link rel="canonical" href="https://howsday.app/">
+<link rel="alternate" hreflang="en" href="https://howsday.app/">
+<link rel="alternate" hreflang="tr" href="https://howsday.app/tr/">
+<meta property="og:title" content="Howsday: close the day with one touch">
+<meta property="og:description" content="Was it good or was it hard? Touch once each evening and your day becomes a light in the sky. Coming soon to the App Store.">
+<meta property="og:image" content="https://howsday.app/assets/sky-fallback.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="lights" aria-hidden="true"></canvas>
+
+<header class="top">
+  <span></span>
+  <a class="lang" href="/tr/" hreflang="tr" lang="tr">Türkçe</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="about">
+      <h1>Howsday</h1>
+      <p class="pun" lang="en" aria-label="How was your day?"><span aria-hidden="true"><b>How</b> wa<b>s</b> your <b>day</b>?</span></p>
+      <p class="lead">Close your day with one touch. Watch your days turn into stars, or into a garden.</p>
+      <div class="store">
+        <p>Coming soon to the App Store</p>
+        <!-- Ön sipariş açılınca Pre-order, yayına çıkınca bu rozet App Store bağlantısıyla sarılacak. -->
+        <img src="/assets/appstore-en.svg" height="54" alt="App Store">
+      </div>
+    </div>
+
+    <div class="try">
+      <div class="phone" id="phone" data-step="ask">
+        <div class="screen">
+          <video class="bg" autoplay muted loop playsinline poster="/assets/app-home.jpg" src="/assets/app-home.mp4" aria-hidden="true"></video>
+          <div class="step ask">
+            <h2>How was your day?</h2>
+            <button class="orb sun" data-kind="plus"><span>It was good</span></button>
+            <button class="orb moon" data-kind="minus"><span>It was hard</span></button>
+          </div>
+          <div class="step feel" hidden>
+            <h2 data-plus="What kind of good?" data-minus="What kind of hard?"></h2>
+            <div class="choices"></div>
+          </div>
+          <div class="step done" hidden aria-live="polite"><p class="line"></p></div>
+          <div class="step month" hidden>
+            <video muted playsinline preload="none" poster="/assets/app-sky-en.jpg" data-src="/assets/app-sky-en.mp4" aria-label="Howsday on iPhone: the stars of a month join into a swan"></video>
+            <button class="again">Add another day</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint" aria-hidden="true">Touch the sun or the moon</p>
+    </div>
+  </section>
+
+  <section class="phones">
+    <h2>Pick a theme, build your world</h2>
+    <p class="pitch">Same one touch, a whole different place to keep your days.</p>
+    <div class="row" tabindex="0" role="group" aria-label="Pick a theme, build your world">
+      <figure>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-sky-en.jpg" data-src="/assets/app-sky-en.mp4" aria-label="Howsday on iPhone: the stars of a month join into a swan"></video></div></div>
+        <figcaption><strong>Build your sky</strong>Collect stars and moons all month. When it ends, they draw your constellation.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-grove.jpg" data-src="/assets/app-grove.mp4" aria-label="Howsday on iPhone: a dandelion and a raindrop in a green meadow"></video>
+          <div class="step ask grove" aria-hidden="true"><b>How was your day?</b><i class="orb sun"><span>It was good</span></i><i class="orb moon"><span>It was hard</span></i></div></div></div>
+        <figcaption><strong>Breathe in the meadow</strong>Good day? Blow the dandelion. Hard day? Let the drop fall.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-garden-en.jpg" data-src="/assets/app-garden-en.mp4" aria-label="Howsday on iPhone: a month of flowers, sprouts and wet soil in a fenced garden"></video></div></div>
+        <figcaption><strong>Grow your garden</strong>Plant every day and watch the month bloom, hard days included.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="end">
+    <p class="pass">This too shall pass.</p>
+    <p class="yours">Your days stay on your iPhone. No account, no ads, no tracking. <a href="/privacy/">Privacy policy</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="/privacy/">Privacy</a>
+  <a href="/support/">Support</a>
+  <a href="mailto:support@howsday.app">support@howsday.app</a>
+</footer>
+<script id="feelings" type="application/json">{"plus": [{"name": "Calm", "line": "You made this quiet. Leave some room for it tomorrow.", "color": "#9ed9c3"}, {"name": "Excited", "line": "Something is starting. Follow it.", "color": "#ff9e6b"}, {"name": "Proud", "line": "You did this. Let it be yours.", "color": "#ffd36b"}, {"name": "Grateful", "line": "You noticed. That is most of it.", "color": "#f4a6c8"}], "minus": [{"name": "Tired", "line": "You carried a lot today. Put it down here.", "phase": 0.24}, {"name": "Sad", "line": "It can be heavy tonight. It moves, like the moon.", "phase": 0.5}, {"name": "Hurt", "line": "It mattered to you. That is why it hurts.", "phase": 0.76}, {"name": "Tense", "line": "Nothing left to solve tonight.", "phase": 1}]}</script>
+<script src="/site.js" defer></script>
+</body>
+</html>

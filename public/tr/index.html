@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Howsday: günü tek dokunuşla kapat</title>
+<meta name="description" content="İyi mi geçti, zor mu? Her akşam bir kez dokun, günün gökyüzünde bir ışık olsun. Yakında App Store’da.">
+<meta name="theme-color" content="#060912">
+<link rel="canonical" href="https://howsday.app/tr/">
+<link rel="alternate" hreflang="en" href="https://howsday.app/">
+<link rel="alternate" hreflang="tr" href="https://howsday.app/tr/">
+<meta property="og:title" content="Howsday: günü tek dokunuşla kapat">
+<meta property="og:description" content="İyi mi geçti, zor mu? Her akşam bir kez dokun, günün gökyüzünde bir ışık olsun. Yakında App Store’da.">
+<meta property="og:image" content="https://howsday.app/assets/sky-fallback.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="lights" aria-hidden="true"></canvas>
+
+<header class="top">
+  <span></span>
+  <a class="lang" href="/" hreflang="en" lang="en">English</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="about">
+      <h1>Howsday</h1>
+      <p class="pun" lang="en" aria-label="How was your day?"><span aria-hidden="true"><b>How</b> wa<b>s</b> your <b>day</b>?</span></p>
+      <p class="lead">Gününü tek dokunuşla kapat. Günlerin gökyüzünde yıldız, bahçende çiçek olsun.</p>
+      <div class="store">
+        <p>Yakında App Store’da</p>
+        <!-- Ön sipariş açılınca Pre-order, yayına çıkınca bu rozet App Store bağlantısıyla sarılacak. -->
+        <img src="/assets/appstore-tr.svg" height="54" alt="App Store">
+      </div>
+    </div>
+
+    <div class="try">
+      <div class="phone" id="phone" data-step="ask">
+        <div class="screen">
+          <video class="bg" autoplay muted loop playsinline poster="/assets/app-home.jpg" src="/assets/app-home.mp4" aria-hidden="true"></video>
+          <div class="step ask">
+            <h2>Bugün nasıl geçti?</h2>
+            <button class="orb sun" data-kind="plus"><span>İyi geçti</span></button>
+            <button class="orb moon" data-kind="minus"><span>Zor geçti</span></button>
+          </div>
+          <div class="step feel" hidden>
+            <h2 data-plus="Nasıl bir iyiydi?" data-minus="Nasıl bir zordu?"></h2>
+            <div class="choices"></div>
+          </div>
+          <div class="step done" hidden aria-live="polite"><p class="line"></p></div>
+          <div class="step month" hidden>
+            <video muted playsinline preload="none" poster="/assets/app-sky-tr.jpg" data-src="/assets/app-sky-tr.mp4" aria-label="iPhone’da Howsday: bir ayın yıldızları kuğu figüründe birleşiyor"></video>
+            <button class="again">Bir gün daha ekle</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint" aria-hidden="true">Güneşe ya da aya dokun</p>
+    </div>
+  </section>
+
+  <section class="phones">
+    <h2>Temanı seç, dünyanı kur</h2>
+    <p class="pitch">Aynı tek dokunuş, günlerin için bambaşka yerler.</p>
+    <div class="row" tabindex="0" role="group" aria-label="Temanı seç, dünyanı kur">
+      <figure>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-sky-tr.jpg" data-src="/assets/app-sky-tr.mp4" aria-label="iPhone’da Howsday: bir ayın yıldızları kuğu figüründe birleşiyor"></video></div></div>
+        <figcaption><strong>Gökyüzünü kur</strong>Ay boyunca yıldız ve ay biriktir. Ay bitince takımyıldızın ortaya çıksın.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-grove.jpg" data-src="/assets/app-grove.mp4" aria-label="iPhone’da Howsday: yeşil çayırda karahindiba ve su damlası"></video>
+          <div class="step ask grove" aria-hidden="true"><b>Bugün nasıl geçti?</b><i class="orb sun"><span>İyi geçti</span></i><i class="orb moon"><span>Zor geçti</span></i></div></div></div>
+        <figcaption><strong>Çayırda nefes al</strong>İyi geçtiyse karahindibayı üfle, zor geçtiyse damlayı bırak.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-garden-tr.jpg" data-src="/assets/app-garden-tr.mp4" aria-label="iPhone’da Howsday: çitli bir tarlada çiçekler, fideler ve ıslak toprak"></video></div></div>
+        <figcaption><strong>Bahçeni büyüt</strong>Her günü ek, ayın çiçek açsın. Zor günler de bahçenin parçası.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="end">
+    <p class="pass">Gün biter, ışığı kalır.</p>
+    <p class="yours">Günlerin iPhone’unda kalır. Hesap yok, reklam yok, takip yok. <a href="/tr/privacy/">Gizlilik politikası</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="/tr/privacy/">Gizlilik</a>
+  <a href="/tr/support/">Destek</a>
+  <a href="/tr/kvkk/">KVKK</a>
+  <a href="mailto:support@howsday.app">support@howsday.app</a>
+</footer>
+<script id="feelings" type="application/json">{"plus": [{"name": "Huzurlu", "line": "Bu sakinliği sen kurdun. Yarın da ona biraz yer aç.", "color": "#9ed9c3"}, {"name": "Heyecanlı", "line": "Bir şeyler başlıyor. Peşinden git.", "color": "#ff9e6b"}, {"name": "Gururlu", "line": "Bunu sen yaptın. Tadını çıkar.", "color": "#ffd36b"}, {"name": "Minnettar", "line": "Fark ettin ya, çoğu bu zaten.", "color": "#f4a6c8"}], "minus": [{"name": "Yorgun", "line": "Bugün çok şey taşıdın. Buraya bırak.", "phase": 0.24}, {"name": "Üzgün", "line": "Bu gece ağır gelebilir. O da ay gibi yer değiştirir.", "phase": 0.5}, {"name": "Kırgın", "line": "Önemsediğin için acıdı.", "phase": 0.76}, {"name": "Gergin", "line": "Bu gece çözecek bir şey kalmadı.", "phase": 1}]}</script>
+<script src="/site.js" defer></script>
+</body>
+</html>

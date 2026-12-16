@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="theme-color" content="#060912">
+<link rel="canonical" href="https://howsday.app{{path}}">
+<link rel="alternate" hreflang="en" href="https://howsday.app/">
+<link rel="alternate" hreflang="tr" href="https://howsday.app/tr/">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:image" content="https://howsday.app/assets/sky-fallback.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="lights" aria-hidden="true"></canvas>
+
+<header class="top">
+  <span></span>
+  <a class="lang" href="{{other_path}}" hreflang="{{other_lang}}" lang="{{other_lang}}">{{other_name}}</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="about">
+      <h1>Howsday</h1>
+      <p class="pun" lang="en" aria-label="How was your day?"><span aria-hidden="true"><b>How</b> wa<b>s</b> your <b>day</b>?</span></p>
+      <p class="lead">{{lead}}</p>
+      <div class="store">
+        <p>{{soon}}</p>
+        <!-- Ön sipariş açılınca Pre-order, yayına çıkınca bu rozet App Store bağlantısıyla sarılacak. -->
+        <img src="/assets/appstore-{{lang}}.svg" height="54" alt="App Store">
+      </div>
+    </div>
+
+    <div class="try">
+      <div class="phone" id="phone" data-step="ask">
+        <div class="screen">
+          <video class="bg" autoplay muted loop playsinline poster="/assets/app-home.jpg" src="/assets/app-home.mp4" aria-hidden="true"></video>
+          <div class="step ask">
+            <h2>{{h1}}</h2>
+            <button class="orb sun" data-kind="plus"><span>{{good}}</span></button>
+            <button class="orb moon" data-kind="minus"><span>{{hard}}</span></button>
+          </div>
+          <div class="step feel" hidden>
+            <h2 data-plus="{{feel_plus}}" data-minus="{{feel_minus}}"></h2>
+            <div class="choices"></div>
+          </div>
+          <div class="step done" hidden aria-live="polite"><p class="line"></p></div>
+          <div class="step month" hidden>
+            <video muted playsinline preload="none" poster="/assets/app-sky-{{lang}}.jpg" data-src="/assets/app-sky-{{lang}}.mp4" aria-label="{{alt_sky}}"></video>
+            <button class="again">{{again}}</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint" aria-hidden="true">{{hint}}</p>
+    </div>
+  </section>
+
+  <section class="phones">
+    <h2>{{phones_h}}</h2>
+    <p class="pitch">{{phones_p}}</p>
+    <div class="row" tabindex="0" role="group" aria-label="{{phones_h}}">
+      <figure>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-sky-{{lang}}.jpg" data-src="/assets/app-sky-{{lang}}.mp4" aria-label="{{alt_sky}}"></video></div></div>
+        <figcaption><strong>{{head_sky}}</strong>{{cap_sky}}</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-grove.jpg" data-src="/assets/app-grove.mp4" aria-label="{{alt_grove}}"></video>
+          <div class="step ask grove" aria-hidden="true"><b>{{h1}}</b><i class="orb sun"><span>{{good}}</span></i><i class="orb moon"><span>{{hard}}</span></i></div></div></div>
+        <figcaption><strong>{{head_grove}}</strong>{{cap_grove}}</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-garden-{{lang}}.jpg" data-src="/assets/app-garden-{{lang}}.mp4" aria-label="{{alt_garden}}"></video></div></div>
+        <figcaption><strong>{{head_garden}}</strong>{{cap_garden}}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="end">
+    <p class="pass">{{pass}}</p>
+    <p class="yours">{{yours_p}} <a href="{{privacy_path}}">{{yours_link}}</a></p>
+  </section>
+</main>
+
+{{footer}}
+<script id="feelings" type="application/json">{{feelings}}</script>
+<script src="/site.js" defer></script>
+</body>
+</html>

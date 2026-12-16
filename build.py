@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Howsday sitesi: metinler burada, şablonlar src/ içinde, çıktı public/ içinde.
+Çalıştır: python3 build.py   (bağımlılık yok)"""
+import json, pathlib
+R = pathlib.Path(__file__).parent
+MAIL = '<a href="mailto:support@howsday.app">support@howsday.app</a>'
+C = dict(calm='#9ed9c3', exc='#ff9e6b', proud='#ffd36b', grat='#f4a6c8')
+
+def feelings(plus, minus):
+    return json.dumps({
+        'plus': [dict(name=n, line=l, color=c) for (n, l), c in zip(plus, C.values())],
+        'minus': [dict(name=n, line=l, phase=p) for (n, l), p in zip(minus, (.24, .5, .76, 1))],
+    }, ensure_ascii=False)
+
+HOME = {
+ 'en': dict(
+  path='/', other_path='/tr/', other_lang='tr', other_name='Türkçe', privacy_path='/privacy/',
+  title='Howsday: close the day with one touch',
+  desc='Was it good or was it hard? Touch once each evening and your day becomes a light in the sky. Coming soon to the App Store.',
+  lead='Close your day with one touch. Watch your days turn into stars, or into a garden.',
+  soon='Coming soon to the App Store', hint='Touch the sun or the moon',
+  h1='How was your day?', good='It was good', hard='It was hard',
+  feel_plus='What kind of good?', feel_minus='What kind of hard?', again='Add another day',
+  phones_h='Pick a theme, build your world',
+  phones_p='Same one touch, a whole different place to keep your days.',
+  head_sky='Build your sky', cap_sky='Collect stars and moons all month. When it ends, they draw your constellation.',
+  head_grove='Breathe in the meadow', cap_grove='Good day? Blow the dandelion. Hard day? Let the drop fall.',
+  head_garden='Grow your garden', cap_garden='Plant every day and watch the month bloom, hard days included.',
+  alt_sky='Howsday on iPhone: the stars of a month join into a swan',
+  alt_grove='Howsday on iPhone: a dandelion and a raindrop in a green meadow',
+  alt_garden='Howsday on iPhone: a month of flowers, sprouts and wet soil in a fenced garden',
+  yours_p='Your days stay on your iPhone. No account, no ads, no tracking.', yours_link='Privacy policy',
+  pass_='This too shall pass.',
+  feelings=feelings(
+   [('Calm', 'You made this quiet. Leave some room for it tomorrow.'), ('Excited', 'Something is starting. Follow it.'),
+    ('Proud', 'You did this. Let it be yours.'), ('Grateful', 'You noticed. That is most of it.')],
+   [('Tired', 'You carried a lot today. Put it down here.'), ('Sad', 'It can be heavy tonight. It moves, like the moon.'),
+    ('Hurt', 'It mattered to you. That is why it hurts.'), ('Tense', 'Nothing left to solve tonight.')])),
+ 'tr': dict(
+  path='/tr/', other_path='/', other_lang='en', other_name='English', privacy_path='/tr/privacy/',
+  title='Howsday: günü tek dokunuşla kapat',
+  desc='İyi mi geçti, zor mu? Her akşam bir kez dokun, günün gökyüzünde bir ışık olsun. Yakında App Store’da.',
+  lead='Gününü tek dokunuşla kapat. Günlerin gökyüzünde yıldız, bahçende çiçek olsun.',
+  soon='Yakında App Store’da', hint='Güneşe ya da aya dokun',
+  h1='Bugün nasıl geçti?', good='İyi geçti', hard='Zor geçti',
+  feel_plus='Nasıl bir iyiydi?', feel_minus='Nasıl bir zordu?', again='Bir gün daha ekle',
+  phones_h='Temanı seç, dünyanı kur',
+  phones_p='Aynı tek dokunuş, günlerin için bambaşka yerler.',
+  head_sky='Gökyüzünü kur', cap_sky='Ay boyunca yıldız ve ay biriktir. Ay bitince takımyıldızın ortaya çıksın.',
+  head_grove='Çayırda nefes al', cap_grove='İyi geçtiyse karahindibayı üfle, zor geçtiyse damlayı bırak.',
+  head_garden='Bahçeni büyüt', cap_garden='Her günü ek, ayın çiçek açsın. Zor günler de bahçenin parçası.',
+  alt_sky='iPhone’da Howsday: bir ayın yıldızları kuğu figüründe birleşiyor',
+  alt_grove='iPhone’da Howsday: yeşil çayırda karahindiba ve su damlası',
+  alt_garden='iPhone’da Howsday: çitli bir tarlada çiçekler, fideler ve ıslak toprak',
+  yours_p='Günlerin iPhone’unda kalır. Hesap yok, reklam yok, takip yok.', yours_link='Gizlilik politikası',
+  pass_='Gün biter, ışığı kalır.',
+  feelings=feelings(
+   [('Huzurlu', 'Bu sakinliği sen kurdun. Yarın da ona biraz yer aç.'), ('Heyecanlı', 'Bir şeyler başlıyor. Peşinden git.'),
+    ('Gururlu', 'Bunu sen yaptın. Tadını çıkar.'), ('Minnettar', 'Fark ettin ya, çoğu bu zaten.')],
+   [('Yorgun', 'Bugün çok şey taşıdın. Buraya bırak.'), ('Üzgün', 'Bu gece ağır gelebilir. O da ay gibi yer değiştirir.'),
+    ('Kırgın', 'Önemsediğin için acıdı.'), ('Gergin', 'Bu gece çözecek bir şey kalmadı.')])),
+}
+
+def footer(lang):
+    links = ([('/privacy/', 'Privacy'), ('/support/', 'Support')] if lang == 'en' else
+             [('/tr/privacy/', 'Gizlilik'), ('/tr/support/', 'Destek'), ('/tr/kvkk/', 'KVKK')])
+    a = '\n  '.join(f'<a href="{h}">{t}</a>' for h, t in links)
+    return f'<footer class="foot">\n  {a}\n  <a href="mailto:support@howsday.app">support@howsday.app</a>\n</footer>'
+
+# --- Yasal sayfalar. <mark> içindekiler yayından önce doldurulacak. ---
+OWNER = '<mark>[Ad Soyad]</mark>'
+DOCS = {
+ '/privacy/': dict(lang='en', other='/tr/privacy/', title='Privacy', desc='Howsday keeps your days on your iPhone.', body=f'''
+<p class="date">Draft, not yet in force. Effective date: <mark>[date]</mark></p>
+<p>Howsday is made by {OWNER}. In short: your days and feelings stay on your iPhone, and we never receive them.</p>
+<h2>What the app stores</h2>
+<p>The app saves whether each day was good or hard, the feeling you picked, the date, and your settings. All of it is kept on your device. There is no account, and the app does not send this information to us or anyone else.</p>
+<p>If you back up your iPhone with iCloud or a computer, the app’s data may be part of that backup. Apple handles it under its own privacy policy, and we cannot open it.</p>
+<h2>What we don’t do</h2>
+<ul><li>We show no ads.</li><li>We use no analytics or tracking tools, in the app or on this site.</li><li>We do not sell or share personal data.</li></ul>
+<h2>Purchases</h2>
+<p>Themes are bought through Apple. Apple processes the payment; we never see your card or your name. Apple gives us sales figures that do not identify you.</p>
+<h2>Reminders</h2>
+<p>If you turn on the evening reminder, your iPhone schedules it by itself. Nothing is sent to a server.</p>
+<h2>This website</h2>
+<p>This site sets no cookies. What you touch on the home page is not saved or sent anywhere. Our hosting provider may briefly process technical data such as your IP address to deliver the pages and keep them secure.</p>
+<h2>When you write to us</h2>
+<p>If you email {MAIL}, we use your address and message only to answer you. We delete the conversation within a year, or sooner if you ask.</p>
+<h2>Deleting your data</h2>
+<p>Deleting the app removes its data from your iPhone. To have your emails deleted, or to use any other right you have under the law where you live, write to us.</p>
+<h2>Children</h2>
+<p>The app does not collect personal data from anyone, including children.</p>
+<h2>Changes</h2>
+<p>If this policy changes, we update this page and the date at the top. If the app ever starts handling your days differently, we will tell you in the app first.</p>'''),
+ '/tr/privacy/': dict(lang='tr', other='/privacy/', title='Gizlilik', desc='Howsday günlerini iPhone’unda saklar.', body=f'''
+<p class="date">Taslak, henüz yürürlükte değil. Yürürlük tarihi: <mark>[tarih]</mark></p>
+<p>Howsday’i {OWNER} geliştiriyor. Kısaca: günlerin ve duyguların iPhone’unda kalır, bize hiç ulaşmaz.</p>
+<h2>Uygulamanın sakladıkları</h2>
+<p>Uygulama her günün iyi mi zor mu geçtiğini, seçtiğin duyguyu, tarihi ve ayarlarını kaydeder. Bunların hepsi cihazında durur. Hesap yoktur; uygulama bu bilgileri bize ya da başkasına göndermez.</p>
+<p>iPhone’unu iCloud’a ya da bilgisayara yedekliyorsan uygulamanın verileri de o yedeğin içinde olabilir. Yedekleri Apple kendi gizlilik politikasına göre işler, biz açamayız.</p>
+<h2>Yapmadıklarımız</h2>
+<ul><li>Reklam göstermeyiz.</li><li>Uygulamada da bu sitede de analiz ya da takip aracı kullanmayız.</li><li>Kişisel veri satmaz, paylaşmayız.</li></ul>
+<h2>Satın almalar</h2>
+<p>Temalar Apple üzerinden satın alınır. Ödemeyi Apple işler; kartını da adını da görmeyiz. Apple bize yalnızca kimliğini belli etmeyen satış rakamları verir.</p>
+<h2>Hatırlatmalar</h2>
+<p>Akşam hatırlatmasını açarsan bunu iPhone’un kendisi zamanlar. Hiçbir sunucuya bir şey gitmez.</p>
+<h2>Bu site</h2>
+<p>Bu site çerez kullanmaz. Ana sayfada dokunduğun seçenekler kaydedilmez, hiçbir yere gönderilmez. Barındırma hizmetimiz, sayfaları sana ulaştırmak ve güvende tutmak için IP adresi gibi teknik verileri kısa süreliğine işleyebilir.</p>
+<h2>Bize yazdığında</h2>
+<p>{MAIL} adresine yazarsan adresini ve mesajını yalnızca sana yanıt vermek için kullanırız. Yazışmayı en geç bir yıl içinde, istersen daha önce sileriz.</p>
+<h2>Verilerini silmek</h2>
+<p>Uygulamayı silince verileri de iPhone’undan silinir. E-postalarının silinmesi ya da yasal haklarını kullanmak için bize yazabilirsin. Türkiye’deysen <a href="/tr/kvkk/">KVKK aydınlatma metnine</a> de bak.</p>
+<h2>Çocuklar</h2>
+<p>Uygulama, çocuklar dahil hiç kimseden kişisel veri toplamaz.</p>
+<h2>Değişiklikler</h2>
+<p>Bu politika değişirse bu sayfayı ve üstteki tarihi güncelleriz. Uygulama günlerini farklı bir şekilde işlemeye başlayacak olursa bunu önce uygulamanın içinde söyleriz.</p>'''),
+ '/support/': dict(lang='en', other='/tr/support/', title='Support', desc='Help with Howsday.', body=f'''
+<p>Write to {MAIL}. A person reads every message. Telling us your iPhone model and iOS version helps.</p>
+<h3>Where are my days kept?</h3>
+<p>On your iPhone only. We cannot see them, and we cannot recover them if they are lost, so keep your iPhone backed up.</p>
+<h3>What happens if I delete the app?</h3>
+<p>Your days are deleted with it.</p>
+<h3>I bought a theme and it is missing. What now?</h3>
+<p>Make sure you are signed in with the Apple Account you bought it with, then restore your purchases in the app. If it still does not appear, write to us.</p>
+<h3>How do I get a refund?</h3>
+<p>Apple handles refunds. Ask for one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<h3>Is Howsday a medical app?</h3>
+<p>No. It helps you notice your days; it does not diagnose or treat anything. If hard days keep coming, talk to someone you trust or a professional. If you are in danger, call your local emergency number.</p>'''),
+ '/tr/support/': dict(lang='tr', other='/support/', title='Destek', desc='Howsday için yardım.', body=f'''
+<p>{MAIL} adresine yaz. Her mesajı bir insan okur. iPhone modelini ve iOS sürümünü de yazarsan işimiz kolaylaşır.</p>
+<h3>Günlerim nerede duruyor?</h3>
+<p>Yalnızca iPhone’unda. Biz göremeyiz, kaybolursa da geri getiremeyiz; bu yüzden iPhone’unu yedekle.</p>
+<h3>Uygulamayı silersem ne olur?</h3>
+<p>Günlerin de onunla birlikte silinir.</p>
+<h3>Satın aldığım tema görünmüyor, ne yapayım?</h3>
+<p>Temayı aldığın Apple hesabıyla giriş yaptığından emin ol, sonra uygulamadan satın almalarını geri yükle. Yine görünmezse bize yaz.</p>
+<h3>Nasıl para iadesi alırım?</h3>
+<p>İadeleri Apple yapar. <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> adresinden isteyebilirsin.</p>
+<h3>Howsday bir sağlık uygulaması mı?</h3>
+<p>Hayır. Günlerini fark etmene yardım eder; teşhis koymaz, tedavi etmez. Zor günler üst üste geliyorsa güvendiğin biriyle ya da bir uzmanla konuş. Tehlikedeysen 112’yi ara.</p>'''),
+ '/tr/kvkk/': dict(lang='tr', other=None, title='KVKK aydınlatma metni', desc='6698 sayılı Kanun kapsamında aydınlatma metni.', body=f'''
+<p class="date">Taslak, henüz yürürlükte değil. Yürürlük tarihi: <mark>[tarih]</mark></p>
+<p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 10. maddesi uyarınca hazırlanmıştır.</p>
+<h2>Veri sorumlusu</h2>
+<p>{OWNER}<br><mark>[Adres]</mark><br>{MAIL}</p>
+<h2>Uygulamadaki günlerin</h2>
+<p>Günlerin, duyguların ve ayarların yalnızca kendi cihazında saklanır. Bize aktarılmaz, bu verilere erişemeyiz.</p>
+<h2>İşlediğimiz veriler, amaç ve hukuki sebep</h2>
+<ul>
+<li><strong>Destek yazışmaları:</strong> Bize e-posta gönderirsen adın, e-posta adresin ve mesajının içeriği, sana yanıt vermek amacıyla işlenir. Hukuki sebep, ilgili kişinin temel haklarına zarar vermemek kaydıyla veri sorumlusunun meşru menfaatidir (m. 5/2-f). Duygu durumun ya da sağlığınla ilgili ayrıntıları yazmana gerek yok.</li>
+<li><strong>Site erişim kayıtları:</strong> Siteyi ziyaret ettiğinde IP adresi ve tarayıcı bilgisi gibi teknik veriler, sayfaların sunulması ve güvenliği amacıyla barındırma hizmetimiz tarafından işlenebilir. Hukuki sebep aynıdır (m. 5/2-f).</li>
+</ul>
+<h2>Toplama yöntemi</h2>
+<p>Veriler, gönderdiğin e-posta ve siteye yaptığın bağlantı yoluyla elektronik ortamda toplanır.</p>
+<h2>Aktarım</h2>
+<p>E-posta ve barındırma hizmeti aldığımız firmalar (<mark>[Hostinger, Cloudflare: kesinleşince yaz]</mark>) bu verileri bizim adımıza işler. Sunucuları yurt dışında olabilir; bu durumda aktarım KVKK’nın 9. maddesine uygun yapılır. Yasal zorunluluk dışında başka kimseyle paylaşmayız.</p>
+<h2>Saklama süresi</h2>
+<p>Destek yazışmalarını en geç bir yıl içinde sileriz.</p>
+<h2>Hakların</h2>
+<p>KVKK’nın 11. maddesi uyarınca şunları isteyebilirsin:</p>
+<ul>
+<li>verilerinin işlenip işlenmediğini ve işlendiyse buna ilişkin bilgiyi öğrenmek,</li>
+<li>işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek,</li>
+<li>yurt içinde ya da yurt dışında aktarıldığı kişileri bilmek,</li>
+<li>eksik ya da yanlışsa düzeltilmesini, şartları oluştuysa silinmesini ya da yok edilmesini istemek,</li>
+<li>düzeltme ve silme işlemlerinin, verilerin aktarıldığı kişilere bildirilmesini istemek,</li>
+<li>yalnızca otomatik sistemlerle yapılan analiz sonucunda aleyhine çıkan bir sonuca itiraz etmek,</li>
+<li>kanuna aykırı işleme yüzünden zarara uğradıysan zararının giderilmesini istemek.</li>
+</ul>
+<p>Başvurunu {MAIL} adresine gönderebilirsin. En geç 30 gün içinde ücretsiz yanıtlarız; ayrıca bir maliyet doğarsa Kurul’un tarifesindeki ücret istenebilir. Yanıtı yeterli bulmazsan Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsin.</p>'''),
+}
+
+def render(name, d):
+    s = (R / 'src' / name).read_text()
+    for k, v in d.items(): s = s.replace('{{' + k.rstrip('_') + '}}', v)
+    assert '{{' not in s, s[s.index('{{'):][:40]
+    out = R / 'public' / d['path'].strip('/') / 'index.html'
+    out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s); print(d['path'])
+
+for lang, d in HOME.items(): render('index.html', dict(d, lang=lang, footer=footer(lang)))
+for path, d in DOCS.items():
+    en = d['lang'] == 'en'
+    sw = f'<a class="lang" href="{d["other"]}" lang="{"tr" if en else "en"}">{"Türkçe" if en else "English"}</a>' if d['other'] else ''
+    render('page.html', dict(lang=d['lang'], title=d['title'], desc=d['desc'], path=path, home='/' if en else '/tr/',
+                             switch=sw, body=d['body'].strip(), footer=footer(d['lang'])))
