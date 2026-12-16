@@ -8,7 +8,9 @@ Statik site, bağımlılık yok. Yayınlanacak klasör: `public/`.
 
 Bakmak için: `python3 -m http.server 4173 --directory public` → http://localhost:4173
 
-## Yayından önce
-- Yasal sayfalardaki sarı `[...]` alanları doldur, "Taslak" satırlarını kaldır, metinleri uygulamanın son hâliyle karşılaştır.
+## Yayın
+`main`'e gönderilen her değişiklikte GitHub Actions `public/` klasörünü https://howsday.app adresine yayınlar.
+
+- Yasal metinleri uygulamanın son hâliyle karşılaştır; metin değişirse tarihi güncelle.
 - App Store rozeti: Apple'ın resmî dosyası (`appstore-en/tr.svg`), değiştirme. Ön sipariş açılınca Pre-order rozeti, yayında Download rozeti + mağaza bağlantısı (`src/index.html`).
 - Telefon videoları simülatörden: spike'ta `-showcase`, `-showcase-bare` (yazısız ana ekran), `-showcase-en` (İngilizce Kasım örneği).

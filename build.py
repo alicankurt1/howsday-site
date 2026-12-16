@@ -67,11 +67,11 @@ def footer(lang):
     a = '\n  '.join(f'<a href="{h}">{t}</a>' for h, t in links)
     return f'<footer class="foot">\n  {a}\n  <a href="mailto:support@howsday.app">support@howsday.app</a>\n</footer>'
 
-# --- Yasal sayfalar. <mark> içindekiler yayından önce doldurulacak. ---
-OWNER = '<mark>[Ad Soyad]</mark>'
+# --- Yasal sayfalar. Metin değişirse yürürlük tarihini de güncelle. ---
+OWNER = 'Alican Kurt'
 DOCS = {
  '/privacy/': dict(lang='en', other='/tr/privacy/', title='Privacy', desc='Howsday keeps your days on your iPhone.', body=f'''
-<p class="date">Draft, not yet in force. Effective date: <mark>[date]</mark></p>
+<p class="date">Effective December 16, 2026</p>
 <p>Howsday is made by {OWNER}. In short: your days and feelings stay on your iPhone, and we never receive them.</p>
 <h2>What the app stores</h2>
 <p>The app saves whether each day was good or hard, the feeling you picked, the date, and your settings. All of it is kept on your device. There is no account, and the app does not send this information to us or anyone else.</p>
@@ -83,7 +83,7 @@ DOCS = {
 <h2>Reminders</h2>
 <p>If you turn on the evening reminder, your iPhone schedules it by itself. Nothing is sent to a server.</p>
 <h2>This website</h2>
-<p>This site sets no cookies. What you touch on the home page is not saved or sent anywhere. Our hosting provider may briefly process technical data such as your IP address to deliver the pages and keep them secure.</p>
+<p>This site sets no cookies. What you touch on the home page is not saved or sent anywhere. Our hosting provider, GitHub, may briefly process technical data such as your IP address to deliver the pages and keep them secure.</p>
 <h2>When you write to us</h2>
 <p>If you email {MAIL}, we use your address and message only to answer you. We delete the conversation within a year, or sooner if you ask.</p>
 <h2>Deleting your data</h2>
@@ -93,8 +93,8 @@ DOCS = {
 <h2>Changes</h2>
 <p>If this policy changes, we update this page and the date at the top. If the app ever starts handling your days differently, we will tell you in the app first.</p>'''),
  '/tr/privacy/': dict(lang='tr', other='/privacy/', title='Gizlilik', desc='Howsday günlerini iPhone’unda saklar.', body=f'''
-<p class="date">Taslak, henüz yürürlükte değil. Yürürlük tarihi: <mark>[tarih]</mark></p>
-<p>Howsday’i {OWNER} geliştiriyor. Kısaca: günlerin ve duyguların iPhone’unda kalır, bize hiç ulaşmaz.</p>
+<p class="date">Yürürlük tarihi: 16 Aralık 2026</p>
+<p>Howsday’i geliştiren: {OWNER}. Kısaca: günlerin ve duyguların iPhone’unda kalır, bize hiç ulaşmaz.</p>
 <h2>Uygulamanın sakladıkları</h2>
 <p>Uygulama her günün iyi mi zor mu geçtiğini, seçtiğin duyguyu, tarihi ve ayarlarını kaydeder. Bunların hepsi cihazında durur. Hesap yoktur; uygulama bu bilgileri bize ya da başkasına göndermez.</p>
 <p>iPhone’unu iCloud’a ya da bilgisayara yedekliyorsan uygulamanın verileri de o yedeğin içinde olabilir. Yedekleri Apple kendi gizlilik politikasına göre işler, biz açamayız.</p>
@@ -105,7 +105,7 @@ DOCS = {
 <h2>Hatırlatmalar</h2>
 <p>Akşam hatırlatmasını açarsan bunu iPhone’un kendisi zamanlar. Hiçbir sunucuya bir şey gitmez.</p>
 <h2>Bu site</h2>
-<p>Bu site çerez kullanmaz. Ana sayfada dokunduğun seçenekler kaydedilmez, hiçbir yere gönderilmez. Barındırma hizmetimiz, sayfaları sana ulaştırmak ve güvende tutmak için IP adresi gibi teknik verileri kısa süreliğine işleyebilir.</p>
+<p>Bu site çerez kullanmaz. Ana sayfada dokunduğun seçenekler kaydedilmez, hiçbir yere gönderilmez. Barındırma hizmetimiz GitHub, sayfaları sana ulaştırmak ve güvende tutmak için IP adresi gibi teknik verileri kısa süreliğine işleyebilir.</p>
 <h2>Bize yazdığında</h2>
 <p>{MAIL} adresine yazarsan adresini ve mesajını yalnızca sana yanıt vermek için kullanırız. Yazışmayı en geç bir yıl içinde, istersen daha önce sileriz.</p>
 <h2>Verilerini silmek</h2>
@@ -139,10 +139,10 @@ DOCS = {
 <h3>Howsday bir sağlık uygulaması mı?</h3>
 <p>Hayır. Günlerini fark etmene yardım eder; teşhis koymaz, tedavi etmez. Zor günler üst üste geliyorsa güvendiğin biriyle ya da bir uzmanla konuş. Tehlikedeysen 112’yi ara.</p>'''),
  '/tr/kvkk/': dict(lang='tr', other=None, title='KVKK aydınlatma metni', desc='6698 sayılı Kanun kapsamında aydınlatma metni.', body=f'''
-<p class="date">Taslak, henüz yürürlükte değil. Yürürlük tarihi: <mark>[tarih]</mark></p>
+<p class="date">Yürürlük tarihi: 16 Aralık 2026</p>
 <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 10. maddesi uyarınca hazırlanmıştır.</p>
 <h2>Veri sorumlusu</h2>
-<p>{OWNER}<br><mark>[Adres]</mark><br>{MAIL}</p>
+<p>{OWNER}<br>{MAIL}</p>
 <h2>Uygulamadaki günlerin</h2>
 <p>Günlerin, duyguların ve ayarların yalnızca kendi cihazında saklanır. Bize aktarılmaz, bu verilere erişemeyiz.</p>
 <h2>İşlediğimiz veriler, amaç ve hukuki sebep</h2>
@@ -153,7 +153,7 @@ DOCS = {
 <h2>Toplama yöntemi</h2>
 <p>Veriler, gönderdiğin e-posta ve siteye yaptığın bağlantı yoluyla elektronik ortamda toplanır.</p>
 <h2>Aktarım</h2>
-<p>E-posta ve barındırma hizmeti aldığımız firmalar (<mark>[Hostinger, Cloudflare: kesinleşince yaz]</mark>) bu verileri bizim adımıza işler. Sunucuları yurt dışında olabilir; bu durumda aktarım KVKK’nın 9. maddesine uygun yapılır. Yasal zorunluluk dışında başka kimseyle paylaşmayız.</p>
+<p>E-posta ve barındırma hizmeti aldığımız firmalar (Hostinger ve GitHub) bu verileri bizim adımıza işler. Sunucuları yurt dışında olabilir; bu durumda aktarım KVKK’nın 9. maddesine uygun yapılır. Yasal zorunluluk dışında başka kimseyle paylaşmayız.</p>
 <h2>Saklama süresi</h2>
 <p>Destek yazışmalarını en geç bir yıl içinde sileriz.</p>
 <h2>Hakların</h2>
