@@ -1,16 +1,11 @@
-# howsday.app
+# Howsday
 
-Statik site, bağımlılık yok. Yayınlanacak klasör: `public/`.
+The website of **Howsday**, an iPhone app for closing each day with one touch.
 
-- `build.py`: bütün metinler (EN/TR) ve yasal sayfalar. Değiştirince `python3 build.py` çalıştır.
-- `src/`: sayfa şablonları. `public/style.css`, `public/site.js`: görünüm ve gökyüzü (elle düzenlenir).
-- `public/**/index.html` dosyaları üretilir, elle düzenleme.
+**[howsday.app](https://howsday.app)** · Coming soon to the App Store
 
-Bakmak için: `python3 -m http.server 4173 --directory public` → http://localhost:4173
+A static site in English and Turkish, with no cookies, no trackers and no dependencies. The moving night sky is drawn with WebGL.
 
-## Yayın
-`main`'e gönderilen her değişiklikte GitHub Actions `public/` klasörünü https://howsday.app adresine yayınlar.
+Questions: [support@howsday.app](mailto:support@howsday.app)
 
-- Yasal metinleri uygulamanın son hâliyle karşılaştır; metin değişirse tarihi güncelle.
-- App Store rozeti: Apple'ın resmî dosyası (`appstore-en/tr.svg`), değiştirme. Ön sipariş açılınca Pre-order rozeti, yayında Download rozeti + mağaza bağlantısı (`src/index.html`).
-- Telefon videoları simülatörden: spike'ta `-showcase`, `-showcase-bare` (yazısız ana ekran), `-showcase-en` (İngilizce Kasım örneği).
+© 2026 Alican Kurt. All rights reserved.
