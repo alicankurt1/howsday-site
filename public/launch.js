@@ -75,11 +75,11 @@ function paint(fall, reveal) {
 }
 
 const wait = ms => new Promise(ok => setTimeout(ok, ms)), t0 = performance.now(), since = () => performance.now() - t0;
-// İkonun güneş ve ay dairesi: sayfadaki ikonun içindeki yerine (ikonun %50, %42'si; çapı %67) uçar.
-function landing(disc) {
-  const icon = document.querySelector('.appicon').getBoundingClientRect(), d = disc.getBoundingClientRect();
-  if (icon.bottom > innerHeight) return { x: 0, y: 0, k: 1.5, gone: true };   // ikon kısa ekranda aşağıda kalıyorsa logo yerinde söner
-  return { x: icon.left + icon.width * .5 - (d.left + d.width / 2), y: icon.top + icon.height * .42 - (d.top + d.height / 2), k: icon.width * .67 / d.width };
+// Güneş ve ay dairesi, adın "o" harfi olarak yerine uçar.
+function landing(disc, target) {
+  const icon = document.querySelector(target).getBoundingClientRect(), d = disc.getBoundingClientRect();
+  if (icon.bottom > innerHeight) return { x: 0, y: 0, k: 1.5, gone: true };   // harf ekranda değilse logo yerinde söner
+  return { x: icon.left + icon.width / 2 - (d.left + d.width / 2), y: icon.top + icon.height / 2 - (d.top + d.height / 2), k: icon.width / d.width };
 }
 const done = () => { root.classList.remove('launch'); box.remove(); };
 (async () => {
@@ -92,13 +92,15 @@ const done = () => { root.classList.remove('launch'); box.remove(); };
   while (since() < LATEST && (root.dataset.sky !== 'ready' || since() - begun < EARLIEST)) await wait(30);
   if (calm) { box.classList.add('fade'); await wait(FADE); return done(); }
   box.classList.add('open');
-  const disc = box.querySelector('.launch-disc'), rest = box.querySelectorAll('.star,.launch-name'), to = landing(disc), start = performance.now();
+  const disc = box.querySelector('.launch-disc'), star = box.querySelector('.star'), name = box.querySelector('.launch-name'), to = landing(disc, '.o'), dot = landing(star, '.o .dot'), start = performance.now();
   requestAnimationFrame(function step(now) {
     const t = Math.max(0, now - start), reveal = inOut(clamp((t - LEAD) / REVEAL));
     paint(clamp(t / (LEAD + REVEAL)), reveal);
     disc.style.transform = `translate(${to.x * reveal}px,${to.y * reveal}px) scale(${1 + (to.k - 1) * reveal})`;
     if (to.gone) disc.style.opacity = clamp(1 - reveal * 1.8);
-    for (const e of rest) e.style.opacity = clamp(1 - reveal * 2.2);
+    star.style.transform = `translate(${dot.x * reveal}px,${dot.y * reveal}px) scale(${1 + (dot.k - 1) * reveal})`;
+    if (dot.gone) star.style.opacity = clamp(1 - reveal * 1.8);
+    name.style.opacity = clamp(1 - reveal * 2.2);
     if (t < LEAD + REVEAL) return requestAnimationFrame(step);
     // Yerine oturdu: altında gerçek ikon belirir.
     root.classList.add('landed'); setTimeout(() => { done(); root.classList.remove('landed'); }, 380);

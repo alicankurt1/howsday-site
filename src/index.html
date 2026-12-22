@@ -41,15 +41,12 @@
 <main>
   <section class="hero">
     <div class="about">
-      <h1>Howsday</h1>
+      <h1 aria-label="Howsday"><span aria-hidden="true">H<i class="o"><img src="/assets/launch-sun.png" alt=""><img src="/assets/launch-moon.png" alt=""><img class="dot" src="/assets/launch-star.png" alt=""></i>wsday</span></h1>
       <p class="pun" lang="en" aria-label="How was your day?"><span aria-hidden="true"><b>How</b> wa<b>s</b> your <b>day</b>?</span></p>
       <p class="lead">{{lead}}</p>
       <div class="store">
-        <img class="appicon" src="/assets/app-icon.jpg" width="96" height="96" alt="">
-        <div>
-          <p>{{soon}}</p>
-          <img src="/assets/appstore-{{lang}}.svg" height="54" alt="App Store">
-        </div>
+        <p>{{soon}}</p>
+        <img src="/assets/appstore-{{lang}}.svg" height="54" alt="App Store">
       </div>
     </div>
 
@@ -82,24 +79,24 @@
   <section class="phones">
     <h2>{{phones_h}}</h2>
     <p class="pitch">{{phones_p}}</p>
-    <div class="row" tabindex="0" role="group" aria-label="{{phones_h}}">
+    <div class="row">
       <figure>
-        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-sky-{{lang}}.jpg" data-src="/assets/app-sky-{{lang}}.mp4" aria-label="{{alt_sky}}"></video></div></div>
-        <figcaption><strong>{{head_sky}}</strong>{{cap_sky}}</figcaption>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/theme-dusk.jpg" data-src="/assets/theme-dusk.mp4" aria-label="{{alt_dusk}}"></video></div></div>
+        <figcaption><strong>{{name_dusk}}</strong><em>{{head_dusk}}</em>{{cap_dusk}}</figcaption>
       </figure>
       <figure>
-        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-grove.jpg" data-src="/assets/app-grove.mp4" aria-label="{{alt_grove}}"></video>
-          <div class="step ask grove" aria-hidden="true"><b>{{h1}}</b><i class="orb sun"><span>{{good}}</span></i><i class="orb moon"><span>{{hard}}</span></i></div></div></div>
-        <figcaption><strong>{{head_grove}}</strong>{{cap_grove}}</figcaption>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/theme-grove.jpg" data-src="/assets/theme-grove.mp4" aria-label="{{alt_grove}}"></video></div></div>
+        <figcaption><strong>{{name_grove}}</strong><em>{{head_grove}}</em>{{cap_grove}}</figcaption>
       </figure>
       <figure>
-        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/app-garden-{{lang}}.jpg" data-src="/assets/app-garden-{{lang}}.mp4" aria-label="{{alt_garden}}"></video></div></div>
-        <figcaption><strong>{{head_garden}}</strong>{{cap_garden}}</figcaption>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/theme-snow.jpg" data-src="/assets/theme-snow.mp4" aria-label="{{alt_snow}}"></video></div></div>
+        <figcaption><strong>{{name_snow}}</strong><em>{{head_snow}}</em>{{cap_snow}}</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="end">
+    <img class="appicon" src="/assets/app-icon.jpg" width="96" height="96" alt="" loading="lazy">
     <p class="pass">{{pass}}</p>
     <p class="yours">{{yours_p}} <a href="{{privacy_path}}">{{yours_link}}</a></p>
   </section>
