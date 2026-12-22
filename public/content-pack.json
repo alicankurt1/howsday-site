@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 1,
+  "minAppVersion": "1.0",
+  "packVersion": 3,
+  "lines": [
+    {
+      "id": "bundled.peaceful.1",
+      "emotion": "peaceful",
+      "en": "Quiet days are worth keeping too.",
+      "tr": "Sakin günler de saklamaya değer."
+    },
+    {
+      "id": "bundled.peaceful.2",
+      "emotion": "peaceful",
+      "en": "A calm evening is its own kind of light.",
+      "tr": "Sakin bir akşam da bir tür ışıktır."
+    },
+    {
+      "id": "bundled.peaceful.3",
+      "emotion": "peaceful",
+      "en": "Nothing loud happened, and that was enough.",
+      "tr": "Gürültüsüz geçti, bu da yetti."
+    },
+    {
+      "id": "bundled.peaceful.4",
+      "emotion": "peaceful",
+      "en": "Let this quiet stay with you a little longer.",
+      "tr": "Bu sessizlik biraz daha seninle kalsın."
+    },
+    {
+      "id": "bundled.peaceful.5",
+      "emotion": "peaceful",
+      "en": "An easy day is nothing to rush past.",
+      "tr": "Kolay geçen bir günü aceleyle geçme."
+    },
+    {
+      "id": "bundled.peaceful.6",
+      "emotion": "peaceful",
+      "en": "Today moved at your pace.",
+      "tr": "Bugün senin hızında aktı."
+    },
+    {
+      "id": "bundled.peaceful.7",
+      "emotion": "peaceful",
+      "en": "Some evenings just ask you to sit and breathe.",
+      "tr": "Bazı akşamlar sadece oturup nefes almanı ister."
+    },
+    {
+      "id": "bundled.peaceful.8",
+      "emotion": "peaceful",
+      "en": "A soft day leaves a soft light behind.",
+      "tr": "Yumuşak bir gün ardında yumuşak bir ışık bırakır."
+    },
+    {
+      "id": "bundled.excited.1",
+      "emotion": "excited",
+      "en": "Hold on to what made today spark.",
+      "tr": "Bugünü parlatan şeyi aklında tut."
+    },
+    {
+      "id": "bundled.excited.2",
+      "emotion": "excited",
+      "en": "Some days bring more than they promised.",
+      "tr": "Bazı günler vaat ettiğinden fazlasını getirir."
+    },
+    {
+      "id": "bundled.excited.3",
+      "emotion": "excited",
+      "en": "Keep a little of today's spark for tomorrow.",
+      "tr": "Bugünün kıvılcımından biraz yarına sakla."
+    },
+    {
+      "id": "bundled.excited.4",
+      "emotion": "excited",
+      "en": "Days like this are part of why you keep going.",
+      "tr": "Böyle günler, devam etmenin sebeplerinden biri."
+    },
+    {
+      "id": "bundled.excited.5",
+      "emotion": "excited",
+      "en": "Put today somewhere safe in your memory.",
+      "tr": "Bugünü hafızanda güvenli bir yere koy."
+    },
+    {
+      "id": "bundled.excited.6",
+      "emotion": "excited",
+      "en": "Enjoy the buzz. This evening is yours.",
+      "tr": "Bu heyecanın tadını çıkar. Bu akşam senin."
+    },
+    {
+      "id": "bundled.excited.7",
+      "emotion": "excited",
+      "en": "Something lit up today. Remember the feeling.",
+      "tr": "Bugün bir şey ışıl ışıl yandı. O hissi hatırla."
+    },
+    {
+      "id": "bundled.excited.8",
+      "emotion": "excited",
+      "en": "Not every day sparkles. This one did.",
+      "tr": "Her gün parlamaz. Bugün parladı."
+    },
+    {
+      "id": "bundled.proud.1",
+      "emotion": "proud",
+      "en": "You showed up for yourself today.",
+      "tr": "Bugün kendin için oradaydın."
+    },
+    {
+      "id": "bundled.proud.2",
+      "emotion": "proud",
+      "en": "Small steps are still steps.",
+      "tr": "Küçük adımlar da adımdır."
+    },
+    {
+      "id": "bundled.proud.3",
+      "emotion": "proud",
+      "en": "You did something today that took courage.",
+      "tr": "Bugün cesaret isteyen bir şey yaptın."
+    },
+    {
+      "id": "bundled.proud.4",
+      "emotion": "proud",
+      "en": "Let yourself feel it. You earned today.",
+      "tr": "Bunu hissetmene izin ver. Bugünü hak ettin."
+    },
+    {
+      "id": "bundled.proud.5",
+      "emotion": "proud",
+      "en": "Look how far today's small effort carried you.",
+      "tr": "Bugünkü küçük çaba seni ne kadar ileri taşıdı, bir bak."
+    },
+    {
+      "id": "bundled.proud.6",
+      "emotion": "proud",
+      "en": "You kept a promise to yourself today.",
+      "tr": "Bugün kendine verdiğin bir sözü tuttun."
+    },
+    {
+      "id": "bundled.proud.7",
+      "emotion": "proud",
+      "en": "Pride in your own work is worth keeping.",
+      "tr": "Kendi emeğinle gurur duymak saklamaya değer."
+    },
+    {
+      "id": "bundled.proud.8",
+      "emotion": "proud",
+      "en": "Today you were the person you hope to be.",
+      "tr": "Bugün olmak istediğin kişiydin."
+    },
+    {
+      "id": "bundled.grateful.1",
+      "emotion": "grateful",
+      "en": "Noticing the good is a gift in itself.",
+      "tr": "İyiyi fark etmek de bir armağan."
+    },
+    {
+      "id": "bundled.grateful.2",
+      "emotion": "grateful",
+      "en": "Today left something worth thanking.",
+      "tr": "Bugün teşekkür edecek bir şey bıraktı."
+    },
+    {
+      "id": "bundled.grateful.3",
+      "emotion": "grateful",
+      "en": "Someone or something made today kinder.",
+      "tr": "Biri ya da bir şey bugünü daha güzel yaptı."
+    },
+    {
+      "id": "bundled.grateful.4",
+      "emotion": "grateful",
+      "en": "Hold on to the small thing you were glad for.",
+      "tr": "Sevindiğin o küçük şeyi bırakma."
+    },
+    {
+      "id": "bundled.grateful.5",
+      "emotion": "grateful",
+      "en": "A thankful evening is a full one.",
+      "tr": "Şükranla biten bir akşam dolu bir akşamdır."
+    },
+    {
+      "id": "bundled.grateful.6",
+      "emotion": "grateful",
+      "en": "Today gave you something. Let it stay.",
+      "tr": "Bugün sana bir şey verdi. Bırak kalsın."
+    },
+    {
+      "id": "bundled.grateful.7",
+      "emotion": "grateful",
+      "en": "The good you noticed today was real.",
+      "tr": "Bugün fark ettiğin iyilik gerçekti."
+    },
+    {
+      "id": "bundled.grateful.8",
+      "emotion": "grateful",
+      "en": "Tonight, remember who made the day lighter.",
+      "tr": "Bu akşam günü kimin hafiflettiğini hatırla."
+    },
+    {
+      "id": "bundled.tired.1",
+      "emotion": "tired",
+      "en": "Rest is part of the day, not a failure of it.",
+      "tr": "Dinlenmek de günün bir parçası, eksiği değil."
+    },
+    {
+      "id": "bundled.tired.2",
+      "emotion": "tired",
+      "en": "You carried a lot today. You can set it down now.",
+      "tr": "Bugün çok şey taşıdın. Artık bırakabilirsin."
+    },
+    {
+      "id": "bundled.tired.3",
+      "emotion": "tired",
+      "en": "You don't have to do anything more tonight.",
+      "tr": "Bu akşam daha fazlasını yapmak zorunda değilsin."
+    },
+    {
+      "id": "bundled.tired.4",
+      "emotion": "tired",
+      "en": "Tired means you gave the day what you had.",
+      "tr": "Yorgunsan, güne elindekini vermişsin demektir."
+    },
+    {
+      "id": "bundled.tired.5",
+      "emotion": "tired",
+      "en": "Let the day go. Sleep will do the rest.",
+      "tr": "Günü bırak. Gerisini uyku halleder."
+    },
+    {
+      "id": "bundled.tired.6",
+      "emotion": "tired",
+      "en": "Even the longest day ends here.",
+      "tr": "En uzun gün bile burada biter."
+    },
+    {
+      "id": "bundled.tired.7",
+      "emotion": "tired",
+      "en": "You don't have to earn your rest.",
+      "tr": "Dinlenmek için önce hak etmen gerekmez."
+    },
+    {
+      "id": "bundled.tired.8",
+      "emotion": "tired",
+      "en": "Put today down gently. It's over now.",
+      "tr": "Bugünü yavaşça bırak. Artık geçti."
+    },
+    {
+      "id": "bundled.sad.1",
+      "emotion": "sad",
+      "en": "This too shall pass.",
+      "tr": "Gün biter, ışığı kalır."
+    },
+    {
+      "id": "bundled.sad.2",
+      "emotion": "sad",
+      "en": "It's okay that today felt heavy.",
+      "tr": "Bugünün ağır gelmesi çok normal."
+    },
+    {
+      "id": "bundled.sad.3",
+      "emotion": "sad",
+      "en": "Some days are just heavy. You still made it through.",
+      "tr": "Bazı günler sadece ağırdır. Yine de bitirdin."
+    },
+    {
+      "id": "bundled.sad.4",
+      "emotion": "sad",
+      "en": "You don't have to feel better tonight.",
+      "tr": "Bu gece daha iyi hissetmek zorunda değilsin."
+    },
+    {
+      "id": "bundled.sad.5",
+      "emotion": "sad",
+      "en": "Sadness moves through; it doesn't stay forever.",
+      "tr": "Hüzün gelir ve gider; sonsuza dek kalmaz."
+    },
+    {
+      "id": "bundled.sad.6",
+      "emotion": "sad",
+      "en": "It's all right to let today be what it was.",
+      "tr": "Bugünün olduğu gibi kalmasına izin verebilirsin."
+    },
+    {
+      "id": "bundled.sad.7",
+      "emotion": "sad",
+      "en": "Even a grey day closes, and a new one comes.",
+      "tr": "Gri bir gün de kapanır, ardından yenisi gelir."
+    },
+    {
+      "id": "bundled.sad.8",
+      "emotion": "sad",
+      "en": "Be kind to yourself tonight.",
+      "tr": "Bu gece kendine iyi davran."
+    },
+    {
+      "id": "bundled.tense.1",
+      "emotion": "tense",
+      "en": "Take a slow breath. The day is done.",
+      "tr": "Yavaşça bir nefes al. Gün bitti."
+    },
+    {
+      "id": "bundled.tense.2",
+      "emotion": "tense",
+      "en": "Not everything has to be solved tonight.",
+      "tr": "Her şeyin bu gece çözülmesi gerekmiyor."
+    },
+    {
+      "id": "bundled.tense.3",
+      "emotion": "tense",
+      "en": "Let your shoulders drop. The day is over.",
+      "tr": "Omuzlarını gevşet. Gün bitti."
+    },
+    {
+      "id": "bundled.tense.4",
+      "emotion": "tense",
+      "en": "Whatever is waiting can wait until morning.",
+      "tr": "Bekleyen ne varsa sabaha kadar bekleyebilir."
+    },
+    {
+      "id": "bundled.tense.5",
+      "emotion": "tense",
+      "en": "You handled more today than it showed.",
+      "tr": "Bugün göründüğünden çok daha fazlasını taşıdın."
+    },
+    {
+      "id": "bundled.tense.6",
+      "emotion": "tense",
+      "en": "Tonight, you're off duty.",
+      "tr": "Bu gece nöbet sende değil."
+    },
+    {
+      "id": "bundled.tense.7",
+      "emotion": "tense",
+      "en": "One breath at a time is enough for now.",
+      "tr": "Şimdilik bir nefes, sonra bir tane daha. Yeter."
+    },
+    {
+      "id": "bundled.tense.8",
+      "emotion": "tense",
+      "en": "The noise of the day can stay outside.",
+      "tr": "Günün gürültüsü kapının dışında kalabilir."
+    },
+    {
+      "id": "bundled.hurt.1",
+      "emotion": "hurt",
+      "en": "What hurt you today doesn't define you.",
+      "tr": "Bugün seni inciten şey, seni tanımlamaz."
+    },
+    {
+      "id": "bundled.hurt.2",
+      "emotion": "hurt",
+      "en": "Be as gentle with yourself as you'd be with a friend.",
+      "tr": "Kendine bir dostuna davrandığın kadar nazik davran."
+    },
+    {
+      "id": "bundled.hurt.3",
+      "emotion": "hurt",
+      "en": "What happened today mattered, and so do you.",
+      "tr": "Bugün olan önemliydi; sen de önemlisin."
+    },
+    {
+      "id": "bundled.hurt.4",
+      "emotion": "hurt",
+      "en": "You don't have to make sense of it tonight.",
+      "tr": "Bu gece bunu anlamlandırmak zorunda değilsin."
+    },
+    {
+      "id": "bundled.hurt.5",
+      "emotion": "hurt",
+      "en": "It's okay to feel hurt. It means you care.",
+      "tr": "İncinmek normal. Önemsediğin içindir."
+    },
+    {
+      "id": "bundled.hurt.6",
+      "emotion": "hurt",
+      "en": "Some words land hard. They don't have to stay.",
+      "tr": "Bazı sözler ağır gelir. Kalmaları gerekmez."
+    },
+    {
+      "id": "bundled.hurt.7",
+      "emotion": "hurt",
+      "en": "Tonight is for you, not for what hurt you.",
+      "tr": "Bu gece senin; seni incitenin değil."
+    },
+    {
+      "id": "bundled.hurt.8",
+      "emotion": "hurt",
+      "en": "Give yourself the kindness the day didn't.",
+      "tr": "Günün vermediği şefkati kendine sen ver."
+    }
+  ],
+  "datedLines": [
+    {
+      "date": "01-01",
+      "id": "dated.new-year",
+      "en": "A new year begins the way every day does: one evening at a time.",
+      "tr": "Yeni yıl da her gün gibi başlar: bir akşamla."
+    },
+    {
+      "date": "03-20",
+      "id": "dated.spring",
+      "en": "Spring begins today. The evenings will grow longer.",
+      "tr": "Bugün bahar başlıyor. Akşamlar uzayacak."
+    },
+    {
+      "date": "06-21",
+      "id": "dated.summer",
+      "en": "The longest day of the year is closing.",
+      "tr": "Yılın en uzun günü kapanıyor."
+    },
+    {
+      "date": "09-23",
+      "id": "dated.autumn",
+      "en": "Autumn begins. A good time to slow down.",
+      "tr": "Sonbahar başlıyor. Yavaşlamak için iyi bir zaman."
+    },
+    {
+      "date": "12-21",
+      "id": "dated.winter",
+      "en": "The longest night of the year. The light returns from here.",
+      "tr": "Yılın en uzun gecesi. Işık buradan geri dönmeye başlar."
+    }
+  ],
+  "monthSummary": {
+    "dusk": {
+      "en": {
+        "title": "{month} Constellation",
+        "lead": {
+          "peaceful": "This month you felt peaceful most of all.",
+          "excited": "This month your excitement lit up the sky.",
+          "proud": "This month there were many days you felt proud of yourself.",
+          "grateful": "This month gratitude was your brightest star."
+        },
+        "heavyMonth": "It was a heavy month. Still, you kept closing your days.",
+        "quietMonth": "A quiet month with only a few days written.",
+        "brighterHalf": "The second half of the month was brighter than the first.",
+        "heavierHalf": "The days grew heavier toward the end of the month. This too shall pass.",
+        "balance": "Your sky stayed in balance all month.",
+        "streak": "Your longest good streak lasted {streak} days.",
+        "hard": {
+          "tired": "On hard days you were mostly tired; resting is progress too.",
+          "sad": "On hard days you were mostly sad; noticing it is already a step.",
+          "hurt": "On hard days you were mostly hurt; be gentle with yourself.",
+          "tense": "On hard days you were mostly tense; remember to breathe."
+        },
+        "hardFallback": "This too shall pass.",
+        "pendingNote": "When the month ends, your good days will become a constellation."
+      },
+      "tr": {
+        "title": "{month} Takımyıldızı",
+        "lead": {
+          "peaceful": "Bu ay en çok huzurluydun.",
+          "excited": "Bu ay heyecanın gökyüzünü aydınlattı.",
+          "proud": "Bu ay kendinle gurur duyduğun günler çoktu.",
+          "grateful": "Bu ay minnettarlık en parlak yıldızındı."
+        },
+        "heavyMonth": "Ağır bir aydı. Yine de günlerini kapatmaya devam ettin.",
+        "quietMonth": "Sakin, az yazılmış bir ay.",
+        "brighterHalf": "Ayın ikinci yarısı ilkinden daha aydınlıktı.",
+        "heavierHalf": "Ayın sonuna doğru günler ağırlaştı. Gün biter, ışığı kalır.",
+        "balance": "Ay boyunca gökyüzün dengedeydi.",
+        "streak": "En uzun iyi serin {streak} gün sürdü.",
+        "hard": {
+          "tired": "Zor günlerde en çok yorgundun; dinlenmek de ilerlemektir.",
+          "sad": "Zor günlerde en çok üzgündün; bunu fark etmek bile bir adım.",
+          "hurt": "Zor günlerde en çok kırgındın; kendine nazik ol.",
+          "tense": "Zor günlerde en çok gergindin; nefes almayı unutma."
+        },
+        "hardFallback": "Gün biter, ışığı kalır.",
+        "pendingNote": "Ay bitince iyi günlerin bir takımyıldızına dönüşecek."
+      }
+    },
+    "snow": {
+      "en": {
+        "title": "{month} Village",
+        "concrete": {
+          "one": "{count} house was built in your village.",
+          "other": "{count} houses were built in your village."
+        },
+        "concreteHard": {
+          "one": "On hard days, smoke rose from {count} chimney.",
+          "other": "On hard days, smoke rose from {count} chimneys."
+        },
+        "lead": {
+          "peaceful": "This month the peaceful houses glowed most in your village.",
+          "excited": "This month your village sparkled with excitement.",
+          "proud": "This month you proudly built many houses in your village.",
+          "grateful": "This month gratitude warmed your village most."
+        },
+        "heavyMonth": "It was a heavy month. Still, you kept closing your days.",
+        "quietMonth": "A quiet month with only a few days written.",
+        "brighterHalf": "The second half of the month was brighter than the first.",
+        "heavierHalf": "The days grew heavier toward the end of the month. This too shall pass.",
+        "balance": "Your village stayed in balance all month.",
+        "streak": "Your longest good streak lasted {streak} days.",
+        "hard": {
+          "tired": "On hard days you were mostly tired; resting is progress too.",
+          "sad": "On hard days you were mostly sad; noticing it is already a step.",
+          "hurt": "On hard days you were mostly hurt; be gentle with yourself.",
+          "tense": "On hard days you were mostly tense; remember to breathe."
+        },
+        "hardFallback": "This too shall pass.",
+        "pendingNote": "When the month ends, the villagers will gather at the month house with their lanterns."
+      },
+      "tr": {
+        "title": "{month} Köyü",
+        "concrete": {
+          "one": "Köyünde {count} ev kuruldu.",
+          "other": "Köyünde {count} ev kuruldu."
+        },
+        "concreteHard": {
+          "one": "Zor günlerde {count} bacadan duman yükseldi.",
+          "other": "Zor günlerde {count} bacadan duman yükseldi."
+        },
+        "lead": {
+          "peaceful": "Bu ay köyünde en çok huzurlu evler yandı.",
+          "excited": "Bu ay köyün heyecanla ışıldadı.",
+          "proud": "Bu ay köyüne gururla çok ev kurdun.",
+          "grateful": "Bu ay köyünü en çok minnettarlık ısıttı."
+        },
+        "heavyMonth": "Ağır bir aydı. Yine de günlerini kapatmaya devam ettin.",
+        "quietMonth": "Sakin, az yazılmış bir ay.",
+        "brighterHalf": "Ayın ikinci yarısı ilkinden daha aydınlıktı.",
+        "heavierHalf": "Ayın sonuna doğru günler ağırlaştı. Gün biter, ışığı kalır.",
+        "balance": "Ay boyunca köyün dengedeydi.",
+        "streak": "En uzun iyi serin {streak} gün sürdü.",
+        "hard": {
+          "tired": "Zor günlerde en çok yorgundun; dinlenmek de ilerlemektir.",
+          "sad": "Zor günlerde en çok üzgündün; bunu fark etmek bile bir adım.",
+          "hurt": "Zor günlerde en çok kırgındın; kendine nazik ol.",
+          "tense": "Zor günlerde en çok gergindin; nefes almayı unutma."
+        },
+        "hardFallback": "Gün biter, ışığı kalır.",
+        "pendingNote": "Ay bitince köylüler fenerleriyle ay evinde buluşacak."
+      }
+    },
+    "grove": {
+      "en": {
+        "title": "{month} Garden",
+        "concrete": {
+          "one": "{count} flower bloomed in your garden.",
+          "other": "{count} flowers bloomed in your garden."
+        },
+        "concreteHard": {
+          "one": "{count} seed from your hard days sprouted too.",
+          "other": "{count} seeds from your hard days sprouted too."
+        },
+        "lead": {
+          "peaceful": "This month peace bloomed most in your garden.",
+          "excited": "This month excitement colored your garden.",
+          "proud": "This month the flowers of pride multiplied in your garden.",
+          "grateful": "This month gratitude bloomed most in your garden."
+        },
+        "heavyMonth": "It was a heavy month. Still, you kept closing your days.",
+        "quietMonth": "A quiet month with only a few days written.",
+        "brighterHalf": "The second half of the month was brighter than the first.",
+        "heavierHalf": "The days grew heavier toward the end of the month. This too shall pass.",
+        "balance": "Your garden stayed in balance all month.",
+        "streak": "Your longest good streak lasted {streak} days.",
+        "hard": {
+          "tired": "On hard days you were mostly tired; resting is progress too.",
+          "sad": "On hard days you were mostly sad; noticing it is already a step.",
+          "hurt": "On hard days you were mostly hurt; be gentle with yourself.",
+          "tense": "On hard days you were mostly tense; remember to breathe."
+        },
+        "hardFallback": "This too shall pass.",
+        "pendingNote": "When the month ends, your garden will grow and the seeds of your hard days will sprout."
+      },
+      "tr": {
+        "title": "{month} Bahçesi",
+        "concrete": {
+          "one": "Bahçende {count} çiçek açtı.",
+          "other": "Bahçende {count} çiçek açtı."
+        },
+        "concreteHard": {
+          "one": "Zor günlerin {count} tohumu da filizlendi.",
+          "other": "Zor günlerin {count} tohumu da filizlendi."
+        },
+        "lead": {
+          "peaceful": "Bu ay bahçende en çok huzur açtı.",
+          "excited": "Bu ay bahçen heyecanla renklendi.",
+          "proud": "Bu ay bahçende gurur çiçekleri çoğaldı.",
+          "grateful": "Bu ay bahçende en çok minnettarlık açtı."
+        },
+        "heavyMonth": "Ağır bir aydı. Yine de günlerini kapatmaya devam ettin.",
+        "quietMonth": "Sakin, az yazılmış bir ay.",
+        "brighterHalf": "Ayın ikinci yarısı ilkinden daha aydınlıktı.",
+        "heavierHalf": "Ayın sonuna doğru günler ağırlaştı. Gün biter, ışığı kalır.",
+        "balance": "Ay boyunca bahçen dengedeydi.",
+        "streak": "En uzun iyi serin {streak} gün sürdü.",
+        "hard": {
+          "tired": "Zor günlerde en çok yorgundun; dinlenmek de ilerlemektir.",
+          "sad": "Zor günlerde en çok üzgündün; bunu fark etmek bile bir adım.",
+          "hurt": "Zor günlerde en çok kırgındın; kendine nazik ol.",
+          "tense": "Zor günlerde en çok gergindin; nefes almayı unutma."
+        },
+        "hardFallback": "Gün biter, ışığı kalır.",
+        "pendingNote": "Ay bitince bahçen büyüyecek, zor günlerin tohumları da filizlenecek."
+      }
+    }
+  },
+  "reminders": {
+    "pool": [
+      {
+        "id": "reminder.1",
+        "en": "The evening is here. How was today?",
+        "tr": "Akşam oldu. Bugün nasıl geçti?"
+      },
+      {
+        "id": "reminder.2",
+        "en": "Closing the day takes a few seconds. Good or hard?",
+        "tr": "Günü kapatmak birkaç saniye sürer. İyi miydi, zor muydu?"
+      },
+      {
+        "id": "reminder.3",
+        "en": "Mark today, then rest.",
+        "tr": "Bugünü işaretle, sonra dinlen."
+      },
+      {
+        "id": "reminder.4",
+        "en": "Whatever it was, today is almost done. How did it feel?",
+        "tr": "Ne olduysa oldu, gün bitiyor. Nasıl hissettirdi?"
+      },
+      {
+        "id": "reminder.5",
+        "en": "A quiet moment for today, whenever you're ready.",
+        "tr": "Hazır olduğunda, bugün için sakin bir an."
+      },
+      {
+        "id": "reminder.6",
+        "en": "Good day or hard day, both belong here.",
+        "tr": "İyi gün de zor gün de burada yerini bulur."
+      },
+      {
+        "id": "reminder.7",
+        "en": "Before the day slips away: how was it?",
+        "tr": "Gün akıp gitmeden: nasıldı?"
+      },
+      {
+        "id": "reminder.8",
+        "en": "Tonight's page is open, if you'd like to close the day.",
+        "tr": "Bu akşamın sayfası açık; istersen günü kapat."
+      },
+      {
+        "id": "reminder.9",
+        "en": "One small mark for today. That's all it takes.",
+        "tr": "Bugün için küçük bir işaret. Hepsi bu."
+      },
+      {
+        "id": "reminder.10",
+        "en": "How did today treat you?",
+        "tr": "Bugün sana nasıl davrandı?"
+      },
+      {
+        "id": "reminder.11",
+        "en": "The day is winding down. Want to close it?",
+        "tr": "Gün yavaşlıyor. Kapatmak ister misin?"
+      },
+      {
+        "id": "reminder.12",
+        "en": "No need for the right words. Good or hard is enough.",
+        "tr": "Doğru kelimeleri aramana gerek yok. İyi ya da zor, o kadarı yeter."
+      },
+      {
+        "id": "reminder.13",
+        "en": "A moment to look back at today.",
+        "tr": "Bugüne dönüp bakmak için bir an."
+      },
+      {
+        "id": "reminder.14",
+        "en": "Evening's here. Take a breath and close the day.",
+        "tr": "Akşam geldi. Bir nefes al, günü kapat."
+      }
+    ],
+    "farewell": {
+      "id": "reminder.farewell",
+      "en": "We're here whenever you want to come back.",
+      "tr": "Buradayız, ne zaman istersen."
+    }
+  }
+}

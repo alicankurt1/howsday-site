@@ -29,7 +29,7 @@ HOME = {
   alt_sky='Howsday on iPhone: the stars of a month join into a swan',
   alt_grove='Howsday on iPhone: a dandelion and a raindrop in a green meadow',
   alt_garden='Howsday on iPhone: a month of flowers, sprouts and wet soil in a fenced garden',
-  yours_p='Your days stay on your iPhone. No account, no ads, no tracking.', yours_link='Privacy policy',
+  yours_p='We never see your days. No account, no ads, no tracking.', yours_link='Privacy policy',
   pass_='This too shall pass.',
   feelings=feelings(
    [('Calm', 'You made this quiet. Leave some room for it tomorrow.'), ('Excited', 'Something is starting. Follow it.'),
@@ -52,7 +52,7 @@ HOME = {
   alt_sky='iPhone’da Howsday: bir ayın yıldızları kuğu figüründe birleşiyor',
   alt_grove='iPhone’da Howsday: yeşil çayırda karahindiba ve su damlası',
   alt_garden='iPhone’da Howsday: çitli bir tarlada çiçekler, fideler ve ıslak toprak',
-  yours_p='Günlerin iPhone’unda kalır. Hesap yok, reklam yok, takip yok.', yours_link='Gizlilik politikası',
+  yours_p='Günlerini biz görmeyiz. Hesap yok, reklam yok, takip yok.', yours_link='Gizlilik politikası',
   pass_='Gün biter, ışığı kalır.',
   feelings=feelings(
    [('Huzurlu', 'Bu sakinliği sen kurdun. Yarın da ona biraz yer aç.'), ('Heyecanlı', 'Bir şeyler başlıyor. Peşinden git.'),
@@ -70,12 +70,16 @@ def footer(lang):
 # --- Yasal sayfalar. Metin değişirse yürürlük tarihini de güncelle. ---
 OWNER = 'Alican Kurt'
 DOCS = {
- '/privacy/': dict(lang='en', other='/tr/privacy/', title='Privacy', desc='Howsday keeps your days on your iPhone.', body=f'''
-<p class="date">Effective December 16, 2026</p>
-<p>Howsday is made by {OWNER}. In short: your days and feelings stay on your iPhone, and we never receive them.</p>
+ '/privacy/': dict(lang='en', other='/tr/privacy/', title='Privacy', desc='What Howsday stores, and what it never sends us.', body=f'''
+<p class="date">Effective December 22, 2026</p>
+<p>Howsday is made by {OWNER}. In short: your days, feelings and notes stay on your iPhone, or in your own iCloud if you turn on backup. We never receive them.</p>
 <h2>What the app stores</h2>
-<p>The app saves whether each day was good or hard, the feeling you picked, the date, and your settings. All of it is kept on your device. There is no account, and the app does not send this information to us or anyone else.</p>
-<p>If you back up your iPhone with iCloud or a computer, the app’s data may be part of that backup. Apple handles it under its own privacy policy, and we cannot open it.</p>
+<p>The app saves whether each day was good or hard, the feeling you picked, any note you write, the date, and your settings. All of it is kept on your device. There is no account, and the app does not send this information to us.</p>
+<h2>iCloud backup</h2>
+<p>If you turn on iCloud backup in the app, a copy of your days, feelings and notes is kept in your own iCloud account, so you can get them back on a new iPhone. It does not pass through our servers and we cannot see it. If you leave it off, the app does not make this copy.</p>
+<p>If you back up your whole iPhone with iCloud or a computer, the app’s data may be part of that backup. Apple handles both under its own privacy policy, and we cannot open them.</p>
+<h2>New lines</h2>
+<p>From time to time the app checks howsday.app for new evening lines and downloads them. It asks everyone for the same file and sends nothing about you, your days or your feelings. As with any download, our hosting provider, GitHub, sees your IP address.</p>
 <h2>What we don’t do</h2>
 <ul><li>We show no ads.</li><li>We use no analytics or tracking tools, in the app or on this site.</li><li>We do not sell or share personal data.</li></ul>
 <h2>Purchases</h2>
@@ -87,17 +91,21 @@ DOCS = {
 <h2>When you write to us</h2>
 <p>If you email {MAIL}, we use your address and message only to answer you. We delete the conversation within a year, or sooner if you ask.</p>
 <h2>Deleting your data</h2>
-<p>Deleting the app removes its data from your iPhone. To have your emails deleted, or to use any other right you have under the law where you live, write to us.</p>
+<p>Deleting the app removes its data from your iPhone. If you turned on iCloud backup, that copy stays in your iCloud until you delete it in your iPhone’s iCloud storage settings. To have your emails deleted, or to use any other right you have under the law where you live, write to us.</p>
 <h2>Children</h2>
 <p>The app does not collect personal data from anyone, including children.</p>
 <h2>Changes</h2>
 <p>If this policy changes, we update this page and the date at the top. If the app ever starts handling your days differently, we will tell you in the app first.</p>'''),
- '/tr/privacy/': dict(lang='tr', other='/privacy/', title='Gizlilik', desc='Howsday günlerini iPhone’unda saklar.', body=f'''
-<p class="date">Yürürlük tarihi: 16 Aralık 2026</p>
-<p>Howsday’i geliştiren: {OWNER}. Kısaca: günlerin ve duyguların iPhone’unda kalır, bize hiç ulaşmaz.</p>
+ '/tr/privacy/': dict(lang='tr', other='/privacy/', title='Gizlilik', desc='Howsday neyi saklar, neyi bize hiç göndermez.', body=f'''
+<p class="date">Yürürlük tarihi: 22 Aralık 2026</p>
+<p>Howsday’i geliştiren: {OWNER}. Kısaca: günlerin, duyguların ve notların iPhone’unda, yedeği açarsan bir de kendi iCloud’unda durur. Bize hiç ulaşmaz.</p>
 <h2>Uygulamanın sakladıkları</h2>
-<p>Uygulama her günün iyi mi zor mu geçtiğini, seçtiğin duyguyu, tarihi ve ayarlarını kaydeder. Bunların hepsi cihazında durur. Hesap yoktur; uygulama bu bilgileri bize ya da başkasına göndermez.</p>
-<p>iPhone’unu iCloud’a ya da bilgisayara yedekliyorsan uygulamanın verileri de o yedeğin içinde olabilir. Yedekleri Apple kendi gizlilik politikasına göre işler, biz açamayız.</p>
+<p>Uygulama her günün iyi mi zor mu geçtiğini, seçtiğin duyguyu, yazdıysan notunu, tarihi ve ayarlarını kaydeder. Bunların hepsi cihazında durur. Hesap yoktur; uygulama bu bilgileri bize göndermez.</p>
+<h2>iCloud yedeği</h2>
+<p>Uygulamada iCloud yedeğini açarsan günlerinin, duygularının ve notlarının bir kopyası kendi iCloud hesabında saklanır; yeni bir iPhone’a geçince geri gelir. Bu kopya bizim sunucularımızdan geçmez, biz göremeyiz. Kapalı bırakırsan uygulama bu kopyayı oluşturmaz.</p>
+<p>iPhone’unun tamamını iCloud’a ya da bilgisayara yedekliyorsan uygulamanın verileri de o yedeğin içinde olabilir. İkisini de Apple kendi gizlilik politikasına göre işler, biz açamayız.</p>
+<h2>Yeni sözler</h2>
+<p>Uygulama ara sıra howsday.app’te yeni akşam sözleri var mı diye bakar, varsa indirir. Herkes için aynı dosyayı ister; seninle, günlerinle ya da duygularınla ilgili hiçbir şey göndermez. Her indirmede olduğu gibi barındırma hizmetimiz GitHub, IP adresini görür.</p>
 <h2>Yapmadıklarımız</h2>
 <ul><li>Reklam göstermeyiz.</li><li>Uygulamada da bu sitede de analiz ya da takip aracı kullanmayız.</li><li>Kişisel veri satmaz, paylaşmayız.</li></ul>
 <h2>Satın almalar</h2>
@@ -109,7 +117,7 @@ DOCS = {
 <h2>Bize yazdığında</h2>
 <p>{MAIL} adresine yazarsan adresini ve mesajını yalnızca sana yanıt vermek için kullanırız. Yazışmayı en geç bir yıl içinde, istersen daha önce sileriz.</p>
 <h2>Verilerini silmek</h2>
-<p>Uygulamayı silince verileri de iPhone’undan silinir. E-postalarının silinmesi ya da yasal haklarını kullanmak için bize yazabilirsin. Türkiye’deysen <a href="/tr/kvkk/">KVKK aydınlatma metnine</a> de bak.</p>
+<p>Uygulamayı silince verileri de iPhone’undan silinir. iCloud yedeğini açtıysan oradaki kopya, sen iPhone’unun iCloud saklama alanı ayarlarından silene kadar kalır. E-postalarının silinmesi ya da yasal haklarını kullanmak için bize yazabilirsin. Türkiye’deysen <a href="/tr/kvkk/">KVKK aydınlatma metnine</a> de bak.</p>
 <h2>Çocuklar</h2>
 <p>Uygulama, çocuklar dahil hiç kimseden kişisel veri toplamaz.</p>
 <h2>Değişiklikler</h2>
@@ -117,9 +125,9 @@ DOCS = {
  '/support/': dict(lang='en', other='/tr/support/', title='Support', desc='Help with Howsday.', body=f'''
 <p>Write to {MAIL}. A person reads every message. Telling us your iPhone model and iOS version helps.</p>
 <h3>Where are my days kept?</h3>
-<p>On your iPhone only. We cannot see them, and we cannot recover them if they are lost, so keep your iPhone backed up.</p>
+<p>On your iPhone, and in your own iCloud if you turn on backup in the app. We cannot see them, and we cannot recover them if they are lost, so keep a backup.</p>
 <h3>What happens if I delete the app?</h3>
-<p>Your days are deleted with it.</p>
+<p>Your days are deleted from your iPhone with it. If you turned on iCloud backup, the copy in your iCloud stays.</p>
 <h3>I bought a theme and it is missing. What now?</h3>
 <p>Make sure you are signed in with the Apple Account you bought it with, then restore your purchases in the app. If it still does not appear, write to us.</p>
 <h3>How do I get a refund?</h3>
@@ -129,9 +137,9 @@ DOCS = {
  '/tr/support/': dict(lang='tr', other='/support/', title='Destek', desc='Howsday için yardım.', body=f'''
 <p>{MAIL} adresine yaz. Her mesajı bir insan okur. iPhone modelini ve iOS sürümünü de yazarsan işimiz kolaylaşır.</p>
 <h3>Günlerim nerede duruyor?</h3>
-<p>Yalnızca iPhone’unda. Biz göremeyiz, kaybolursa da geri getiremeyiz; bu yüzden iPhone’unu yedekle.</p>
+<p>iPhone’unda, uygulamada yedeği açarsan bir de kendi iCloud’unda. Biz göremeyiz, kaybolursa da geri getiremeyiz; bu yüzden yedeğin olsun.</p>
 <h3>Uygulamayı silersem ne olur?</h3>
-<p>Günlerin de onunla birlikte silinir.</p>
+<p>Günlerin de iPhone’undan silinir. iCloud yedeğini açtıysan oradaki kopya kalır.</p>
 <h3>Satın aldığım tema görünmüyor, ne yapayım?</h3>
 <p>Temayı aldığın Apple hesabıyla giriş yaptığından emin ol, sonra uygulamadan satın almalarını geri yükle. Yine görünmezse bize yaz.</p>
 <h3>Nasıl para iadesi alırım?</h3>
@@ -139,19 +147,19 @@ DOCS = {
 <h3>Howsday bir sağlık uygulaması mı?</h3>
 <p>Hayır. Günlerini fark etmene yardım eder; teşhis koymaz, tedavi etmez. Zor günler üst üste geliyorsa güvendiğin biriyle ya da bir uzmanla konuş. Tehlikedeysen 112’yi ara.</p>'''),
  '/tr/kvkk/': dict(lang='tr', other=None, title='KVKK aydınlatma metni', desc='6698 sayılı Kanun kapsamında aydınlatma metni.', body=f'''
-<p class="date">Yürürlük tarihi: 16 Aralık 2026</p>
+<p class="date">Yürürlük tarihi: 22 Aralık 2026</p>
 <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 10. maddesi uyarınca hazırlanmıştır.</p>
 <h2>Veri sorumlusu</h2>
 <p>{OWNER}<br>{MAIL}</p>
 <h2>Uygulamadaki günlerin</h2>
-<p>Günlerin, duyguların ve ayarların yalnızca kendi cihazında saklanır. Bize aktarılmaz, bu verilere erişemeyiz.</p>
+<p>Günlerin, duyguların, notların ve ayarların kendi cihazında saklanır. Uygulamada iCloud yedeğini açarsan günlerinin, duygularının ve notlarının bir kopyası kendi iCloud hesabında da tutulur. Hiçbiri bize aktarılmaz, bu verilere erişemeyiz.</p>
 <h2>İşlediğimiz veriler, amaç ve hukuki sebep</h2>
 <ul>
 <li><strong>Destek yazışmaları:</strong> Bize e-posta gönderirsen adın, e-posta adresin ve mesajının içeriği, sana yanıt vermek amacıyla işlenir. Hukuki sebep, ilgili kişinin temel haklarına zarar vermemek kaydıyla veri sorumlusunun meşru menfaatidir (m. 5/2-f). Duygu durumun ya da sağlığınla ilgili ayrıntıları yazmana gerek yok.</li>
-<li><strong>Site erişim kayıtları:</strong> Siteyi ziyaret ettiğinde IP adresi ve tarayıcı bilgisi gibi teknik veriler, sayfaların sunulması ve güvenliği amacıyla barındırma hizmetimiz tarafından işlenebilir. Hukuki sebep aynıdır (m. 5/2-f).</li>
+<li><strong>Erişim kayıtları:</strong> Siteyi ziyaret ettiğinde ya da uygulama siteden yeni sözleri indirdiğinde IP adresi ve tarayıcı ya da uygulama bilgisi gibi teknik veriler, içeriğin sunulması ve güvenliği amacıyla barındırma hizmetimiz tarafından işlenebilir. Hukuki sebep aynıdır (m. 5/2-f).</li>
 </ul>
 <h2>Toplama yöntemi</h2>
-<p>Veriler, gönderdiğin e-posta ve siteye yaptığın bağlantı yoluyla elektronik ortamda toplanır.</p>
+<p>Veriler, gönderdiğin e-posta ve siteye senin ya da uygulamanın yaptığı bağlantı yoluyla elektronik ortamda toplanır.</p>
 <h2>Aktarım</h2>
 <p>E-posta ve barındırma hizmeti aldığımız firmalar (Hostinger ve GitHub) bu verileri bizim adımıza işler. Sunucuları yurt dışında olabilir; bu durumda aktarım KVKK’nın 9. maddesine uygun yapılır. Yasal zorunluluk dışında başka kimseyle paylaşmayız.</p>
 <h2>Saklama süresi</h2>
