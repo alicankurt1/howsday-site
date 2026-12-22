@@ -20,6 +20,31 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #sky{z-index:-2;background:var(--night) url(/assets/sky-fallback.jpg) 30% 100%/cover}
 #lights{z-index:4}
 
+/* Açılış (launch.js); süreler ve ölçüler uygulamadakiyle aynı */
+#launch{display:none}
+.launch #launch{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#171436;animation:launch-end 0s 7s forwards}
+.launch #launch.open{background:none}
+#launch canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease-out}
+#launch.on canvas{opacity:1}
+.launch-logo{position:relative;display:flex;align-items:center;padding-top:40px}
+.launch-mark{display:grid;justify-items:center;gap:2px}
+.launch-disc{position:relative;width:96px;height:96px}
+.launch-disc img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:transform .45s cubic-bezier(.25,1.25,.45,1),opacity .35s ease-out}
+.launch-disc .sun{transform:translate(-74px,46px)}
+.launch-disc .moon{transform:translate(74px,-46px)}
+#launch.on .launch-disc img{transform:none;opacity:1}
+.launch-mark .star{width:40px;height:40px;opacity:0;transform:scale(.2);transition:transform .3s ease-out,opacity .3s ease-out}
+.launch-name{max-width:0;padding-bottom:40px;overflow:hidden;white-space:nowrap;opacity:0;font:400 38px/1.3 var(--serif);color:#f5f1ea;transition:max-width .3s ease-out,margin .3s ease-out,opacity .3s ease-out}
+#launch.named .star{opacity:1;transform:none}
+#launch.named .launch-name{max-width:170px;margin-left:16px;opacity:1}
+.launch #launch.open :is(.star,.launch-name){transition:none}
+.launch .appicon{opacity:0}
+.launch:has(#launch.fade) .appicon{opacity:1}
+.launch.landed .appicon{opacity:1;transition:opacity .36s ease-out}
+.landed .launch-disc{opacity:0;transition:opacity .36s ease-out}
+#launch.fade{opacity:0;transition:opacity .25s!important}
+@keyframes launch-end{to{visibility:hidden}}
+
 .top{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;
   padding:calc(14px + env(safe-area-inset-top)) clamp(20px,4vw,52px) 14px}
 .top a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
@@ -29,6 +54,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* 1. Tek ekran: isim, App Store, dokunulan telefon */
 .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4vw;max-width:1240px;margin:auto;padding:24px clamp(20px,4vw,52px)}
+.appicon{display:block;width:96px;height:96px;margin-bottom:26px;border-radius:22.5%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 46px rgba(255,190,110,.26),0 14px 34px rgba(0,0,0,.45)}
 .hero h1{font-size:clamp(64px,9.4vw,140px);line-height:.95;letter-spacing:-.03em;text-shadow:0 2px 40px rgba(6,9,18,.7)}
 .pun{margin-top:20px;font:400 clamp(26px,3vw,42px)/1.15 var(--serif);color:rgba(245,241,234,.5);text-shadow:0 1px 16px rgba(6,9,18,.95)}
 .pun b{font-weight:400;color:var(--gold)}
@@ -102,15 +128,16 @@ figcaption{text-wrap:balance;margin:24px auto 0;max-width:29ch;text-align:center
 @keyframes ping{0%{transform:scale(.94);opacity:0}15%{opacity:.8}70%,100%{transform:scale(1.22);opacity:0}}
 
 @media (max-width:820px){
-  .hero{grid-template-columns:1fr;align-content:center;justify-items:center;gap:18px;text-align:center;padding:56px 20px 18px}
+  .hero{grid-template-columns:1fr;align-content:center;justify-items:center;gap:16px;text-align:center;padding:50px 20px 14px}
   .about{display:contents}
+  .appicon{width:60px;height:60px;margin:0 0 -8px}
   .hero h1{font-size:clamp(52px,16vw,84px)}
   .pun{margin:-14px 0 0;font-size:25px}
   .lead{margin:-6px auto 0;font-size:18px;line-height:1.35;max-width:30ch}
   .try{order:1}.store{order:2;margin:0}
   .store p{font-size:15px}.store img{height:44px;margin:6px auto 0}
   .hint{display:none}
-  #phone{width:min(calc((100svh - 362px)*.478),300px);min-width:218px}
+  #phone{width:min(calc((100svh - 434px)*.478),300px);min-width:204px}
   .row{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px calc(50vw - 124px) 20px;gap:28px}
   .row::-webkit-scrollbar{display:none}
   .row figure{flex:0 0 248px;scroll-snap-align:center}

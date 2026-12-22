@@ -13,10 +13,23 @@
 <meta property="og:description" content="İyi mi geçti, zor mu? Her akşam bir kez dokun, günün gökyüzünde bir ışık olsun. Yakında App Store’da.">
 <meta property="og:image" content="https://howsday.app/assets/sky-fallback.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<script>try{if(!sessionStorage.launched&&!location.hash){sessionStorage.launched=1;document.documentElement.classList.add('launch')}}catch(e){}</script>
 </head>
 <body class="home">
+<div id="launch" aria-hidden="true">
+  <canvas></canvas>
+  <div class="launch-logo">
+    <div class="launch-mark">
+      <div class="launch-disc"><img class="sun" src="/assets/launch-sun.png" alt=""><img class="moon" src="/assets/launch-moon.png" alt=""></div>
+      <img class="star" src="/assets/launch-star.png" alt="">
+    </div>
+    <span class="launch-name">Howsday</span>
+  </div>
+</div>
+<script src="/launch.js"></script>
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="lights" aria-hidden="true"></canvas>
 
@@ -28,6 +41,7 @@
 <main>
   <section class="hero">
     <div class="about">
+      <img class="appicon" src="/assets/app-icon.jpg" width="96" height="96" alt="">
       <h1>Howsday</h1>
       <p class="pun" lang="en" aria-label="How was your day?"><span aria-hidden="true"><b>How</b> wa<b>s</b> your <b>day</b>?</span></p>
       <p class="lead">Gününü tek dokunuşla kapat. Günlerin gökyüzünde yıldız, bahçende çiçek olsun.</p>

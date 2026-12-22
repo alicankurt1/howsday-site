@@ -199,7 +199,8 @@ addEventListener('resize', resize);
 if (calm) $('.bg').pause();
 if (calm) addEventListener('scroll', redrawStill, { passive: true });
 else if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { gx = e.clientX / innerWidth * 2 - 1; gy = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-initSky().catch(e => console.warn('Gökyüzü durağan kaldı:', e.message));
+initSky().catch(e => console.warn('Gökyüzü durağan kaldı:', e.message))
+  .finally(() => { document.documentElement.dataset.sky = 'ready'; });   // açılış bunu bekler
 resize();
 if (!calm) requestAnimationFrame(loop);
 
