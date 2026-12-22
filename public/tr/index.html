@@ -41,13 +41,15 @@
 <main>
   <section class="hero">
     <div class="about">
-      <img class="appicon" src="/assets/app-icon.jpg" width="96" height="96" alt="">
       <h1>Howsday</h1>
       <p class="pun" lang="en" aria-label="How was your day?"><span aria-hidden="true"><b>How</b> wa<b>s</b> your <b>day</b>?</span></p>
       <p class="lead">Gününü tek dokunuşla kapat. Günlerin gökyüzünde yıldız, bahçende çiçek olsun.</p>
       <div class="store">
-        <p>Yakında App Store’da</p>
-        <img src="/assets/appstore-tr.svg" height="54" alt="App Store">
+        <img class="appicon" src="/assets/app-icon.jpg" width="96" height="96" alt="">
+        <div>
+          <p>Yakında App Store’da</p>
+          <img src="/assets/appstore-tr.svg" height="54" alt="App Store">
+        </div>
       </div>
     </div>
 
@@ -55,10 +57,12 @@
       <div class="phone" id="phone" data-step="ask">
         <div class="screen">
           <video class="bg" autoplay muted loop playsinline poster="/assets/app-home.jpg" src="/assets/app-home.mp4" aria-hidden="true"></video>
+          <canvas class="fx" aria-hidden="true"></canvas>
           <div class="step ask">
             <h2>Bugün nasıl geçti?</h2>
             <button class="orb sun" data-kind="plus"><span>İyi geçti</span></button>
             <button class="orb moon" data-kind="minus"><span>Zor geçti</span></button>
+            <p class="how">Seçmek için basılı tut</p>
           </div>
           <div class="step feel" hidden>
             <h2 data-plus="Nasıl bir iyiydi?" data-minus="Nasıl bir zordu?"></h2>
@@ -71,7 +75,7 @@
           </div>
         </div>
       </div>
-      <p class="hint" aria-hidden="true">Güneşe ya da aya dokun</p>
+      <p class="hint" aria-hidden="true">Güneşe ya da aya basılı tut</p>
     </div>
   </section>
 

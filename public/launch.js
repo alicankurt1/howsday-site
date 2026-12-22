@@ -78,6 +78,7 @@ const wait = ms => new Promise(ok => setTimeout(ok, ms)), t0 = performance.now()
 // İkonun güneş ve ay dairesi: sayfadaki ikonun içindeki yerine (ikonun %50, %42'si; çapı %67) uçar.
 function landing(disc) {
   const icon = document.querySelector('.appicon').getBoundingClientRect(), d = disc.getBoundingClientRect();
+  if (icon.bottom > innerHeight) return { x: 0, y: 0, k: 1.5, gone: true };   // ikon kısa ekranda aşağıda kalıyorsa logo yerinde söner
   return { x: icon.left + icon.width * .5 - (d.left + d.width / 2), y: icon.top + icon.height * .42 - (d.top + d.height / 2), k: icon.width * .67 / d.width };
 }
 const done = () => { root.classList.remove('launch'); box.remove(); };
@@ -96,6 +97,7 @@ const done = () => { root.classList.remove('launch'); box.remove(); };
     const t = Math.max(0, now - start), reveal = inOut(clamp((t - LEAD) / REVEAL));
     paint(clamp(t / (LEAD + REVEAL)), reveal);
     disc.style.transform = `translate(${to.x * reveal}px,${to.y * reveal}px) scale(${1 + (to.k - 1) * reveal})`;
+    if (to.gone) disc.style.opacity = clamp(1 - reveal * 1.8);
     for (const e of rest) e.style.opacity = clamp(1 - reveal * 2.2);
     if (t < LEAD + REVEAL) return requestAnimationFrame(step);
     // Yerine oturdu: altında gerçek ikon belirir.
