@@ -75,7 +75,7 @@ def footer(lang):
     links = ([('/privacy/', 'Privacy'), ('/support/', 'Support')] if lang == 'en' else
              [('/tr/privacy/', 'Gizlilik'), ('/tr/support/', 'Destek'), ('/tr/kvkk/', 'KVKK')])
     a = '\n  '.join(f'<a href="{h}">{t}</a>' for h, t in links)
-    return f'<footer class="foot">\n  {a}\n  <a href="mailto:support@howsday.app">support@howsday.app</a>\n</footer>'
+    return f'<footer class="foot">\n  {a}\n  <a href="https://www.youtube.com/@Howsdayapp" rel="noopener">YouTube</a>\n  <a href="mailto:support@howsday.app">support@howsday.app</a>\n</footer>'
 
 # --- Yasal sayfalar. Metin değişirse yürürlük tarihini de güncelle. ---
 OWNER = 'Alican Kurt'
