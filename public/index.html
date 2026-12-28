@@ -43,7 +43,7 @@
     <div class="about">
       <h1 aria-label="Howsday"><span aria-hidden="true">H<i class="o"><img src="/assets/launch-sun.png" alt=""><img src="/assets/launch-moon.png" alt=""><img class="dot" src="/assets/launch-star.png" alt=""></i>wsday</span></h1>
       <p class="pun" lang="en" aria-label="How was your day?"><span aria-hidden="true"><b>How</b> wa<b>s</b> your <b>day</b>?</span></p>
-      <p class="lead">Close your day with one touch. Watch your days turn into stars, or into a garden.</p>
+      <p class="lead">Close your day with one touch. Watch your days become lights in the sky, flowers, homes or gifts.</p>
       <div class="store">
         <p>Coming soon to the App Store</p>
         <img src="/assets/appstore-en.svg" height="54" alt="App Store">
@@ -57,17 +57,17 @@
           <canvas class="fx" aria-hidden="true"></canvas>
           <div class="step ask">
             <h2>How was your day?</h2>
-            <button class="orb sun" data-kind="plus"><span>It was good</span></button>
-            <button class="orb moon" data-kind="minus"><span>It was hard</span></button>
+            <button class="orb sun" data-kind="plus"><span>Good day</span></button>
+            <button class="orb moon" data-kind="minus"><span>Hard day</span></button>
             <p class="how">Press and hold to choose</p>
           </div>
           <div class="step feel" hidden>
-            <h2 data-plus="What kind of good?" data-minus="What kind of hard?"></h2>
+            <h2 data-plus="What did you feel most today?" data-minus="What weighed on you most today?"></h2>
             <div class="choices"></div>
           </div>
           <div class="step done" hidden aria-live="polite"><p class="line"></p></div>
           <div class="step month" hidden>
-            <video muted playsinline preload="none" poster="/assets/app-sky-en.jpg" data-src="/assets/app-sky-en.mp4" aria-label="Howsday on iPhone: the stars of a month join into a swan"></video>
+            <video muted playsinline preload="none" poster="/assets/app-sky-en.jpg" data-src="/assets/app-sky-en.mp4" aria-label="Howsday on iPhone: the stars of a month join into a stag"></video>
             <button class="again">Add another day</button>
           </div>
         </div>
@@ -77,20 +77,28 @@
   </section>
 
   <section class="phones">
-    <h2>Three themes, three worlds</h2>
-    <p class="pitch">The same evening, a different place to keep it. Dusk comes with the app. Buy Grove or Snow once and it stays yours.</p>
+    <h2>Five themes, five worlds</h2>
+    <p class="pitch">The same evening, a different place to keep it. Dusk comes free with the app. The others are sold separately: buy once, keep it for good. No subscription.</p>
     <div class="row">
       <figure>
         <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/theme-dusk.jpg" data-src="/assets/theme-dusk.mp4" aria-label="Dusk theme: the lights of a month join into a constellation in the night sky"></video></div></div>
-        <figcaption><strong>Dusk</strong><em>Every day, a light</em>Your days gather in the night sky. When the month ends, they draw your constellation.</figcaption>
+        <figcaption><strong>Dusk</strong><em>Every day, a light</em>Your days gather in the night sky. When the month ends, your good days become a constellation.</figcaption>
       </figure>
       <figure>
         <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/theme-grove.jpg" data-src="/assets/theme-grove.mp4" aria-label="Grove theme: a month of flowers grows in a fenced garden"></video></div></div>
-        <figcaption><strong>Grove</strong><em>Every day, a flower</em>Good days bloom. When the month ends, the seeds of hard days sprout too.</figcaption>
+        <figcaption><strong>Grove</strong><em>Every day, a flower</em>Your days grow in a garden. When the month ends, the seeds of hard days sprout too.</figcaption>
       </figure>
       <figure>
         <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/theme-snow.jpg" data-src="/assets/theme-snow.mp4" aria-label="Snow theme: lit houses in a snowy village and villagers walking with lanterns"></video></div></div>
         <figcaption><strong>Snow</strong><em>Every day, a home</em>Your village grows night by night. When the month ends, everyone gathers with their lanterns.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/theme-raid.jpg" data-src="/assets/theme-raid.mp4" aria-label="Raid theme: a sword closes the day in a pixel world, and companions gather around the camp fire"></video></div></div>
+        <figcaption><strong>Raid</strong><em>Every day, a companion</em>A pixel adventure. Close the day with a sword or a shield. When the month ends, everyone celebrates by the fire.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="screen"><video muted loop playsinline preload="none" poster="/assets/theme-newyear.jpg" data-src="/assets/theme-newyear.mp4" aria-label="New Year theme: a gift opens in front of the tree, and sleighs carry the month’s gifts past the moon"></video></div></div>
+        <figcaption><strong>New Year</strong><em>Every day, a gift</em>Good days become gifts, hard days glass ornaments. When the month ends, reindeer bring them all to the big tree.</figcaption>
       </figure>
     </div>
   </section>
@@ -107,7 +115,7 @@
   <a href="/support/">Support</a>
   <a href="mailto:support@howsday.app">support@howsday.app</a>
 </footer>
-<script id="feelings" type="application/json">{"plus": [{"name": "Calm", "line": "You made this quiet. Leave some room for it tomorrow.", "color": "#9ed9c3"}, {"name": "Excited", "line": "Something is starting. Follow it.", "color": "#ff9e6b"}, {"name": "Proud", "line": "You did this. Let it be yours.", "color": "#ffd36b"}, {"name": "Grateful", "line": "You noticed. That is most of it.", "color": "#f4a6c8"}], "minus": [{"name": "Tired", "line": "You carried a lot today. Put it down here.", "phase": 0.24}, {"name": "Sad", "line": "It can be heavy tonight. It moves, like the moon.", "phase": 0.5}, {"name": "Hurt", "line": "It mattered to you. That is why it hurts.", "phase": 0.76}, {"name": "Tense", "line": "Nothing left to solve tonight.", "phase": 1}]}</script>
+<script id="feelings" type="application/json">{"plus": [{"name": "Peaceful", "line": "Quiet days are worth keeping too.", "color": "#9ed9c3"}, {"name": "Excited", "line": "Hold on to what made today spark.", "color": "#ff9e6b"}, {"name": "Proud", "line": "Small steps are still steps.", "color": "#ffd36b"}, {"name": "Grateful", "line": "Today gave you something. Let it stay.", "color": "#f4a6c8"}], "minus": [{"name": "Tired", "line": "You carried a lot today. You can set it down now.", "phase": 0.24}, {"name": "Sad", "line": "Some days are just heavy. You still made it through.", "phase": 0.5}, {"name": "Hurt", "line": "What happened today mattered, and so do you.", "phase": 0.76}, {"name": "Tense", "line": "Take a slow breath. The day is done.", "phase": 1}]}</script>
 <script src="/site.js" defer></script>
 </body>
 </html>
