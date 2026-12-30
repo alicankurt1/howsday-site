@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   package:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v7
       - uses: actions/upload-pages-artifact@v5
@@ -21,7 +21,7 @@ jobs:
   # Ayrı iş: aynı işte yüklenen paket hemen bulunamıyordu.
   deploy:
     needs: package
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
