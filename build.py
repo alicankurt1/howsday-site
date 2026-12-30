@@ -3,6 +3,7 @@
 Çalıştır: python3 build.py   (bağımlılık yok)"""
 import json, pathlib
 R = pathlib.Path(__file__).parent
+APP_STORE = 'https://apps.apple.com/app/howsday/id6848095519'  # ülke yazılmaz: herkes kendi mağazasına gider
 MAIL = '<a href="mailto:support@howsday.app">support@howsday.app</a>'
 C = dict(calm='#9ed9c3', exc='#ff9e6b', proud='#ffd36b', grat='#f4a6c8')
 
@@ -16,9 +17,9 @@ HOME = {
  'en': dict(
   path='/', other_path='/tr/', other_lang='tr', other_name='Türkçe', privacy_path='/privacy/',
   title='Howsday: close the day with one touch',
-  desc='Was it good or was it hard? Touch once each evening and your day becomes a light in the sky. Coming soon to the App Store.',
+  desc='Was it good or was it hard? Touch once each evening and your day becomes a light in the sky. Now on the App Store.',
   lead='Close your day with one touch. Watch your days become lights in the sky, flowers, homes or gifts.',
-  soon='Coming soon to the App Store', hold='Press and hold to choose', hint='Press and hold the sun or the moon',
+  store='Now on the App Store', badge='Download on the App Store', hold='Press and hold to choose', hint='Press and hold the sun or the moon',
   h1='How was your day?', good='Good day', hard='Hard day',
   feel_plus='What did you feel most today?', feel_minus='What weighed on you most today?', again='Add another day',
   phones_h='Five themes, five worlds',
@@ -44,9 +45,9 @@ HOME = {
  'tr': dict(
   path='/tr/', other_path='/', other_lang='en', other_name='English', privacy_path='/tr/privacy/',
   title='Howsday: günü tek dokunuşla kapat',
-  desc='İyi mi geçti, zor mu? Her akşam bir kez dokun, günün gökyüzünde bir ışık olsun. Yakında App Store’da.',
+  desc='İyi mi geçti, zor mu? Her akşam bir kez dokun, günün gökyüzünde bir ışık olsun. Şimdi App Store’da.',
   lead='Gününü tek dokunuşla kapat. Günlerin gökyüzünde ışık, bahçede çiçek, köyde ev, kızakta hediye olsun.',
-  soon='Yakında App Store’da', hold='Seçmek için basılı tut', hint='Güneşe ya da aya basılı tut',
+  store='Şimdi App Store’da', badge='App Store’dan indir', hold='Seçmek için basılı tut', hint='Güneşe ya da aya basılı tut',
   h1='Bugün nasıl geçti?', good='İyi geçti', hard='Zor geçti',
   feel_plus='Bugün en çok ne hissettin?', feel_minus='Bugün sana en çok ne ağır geldi?', again='Bir gün daha ekle',
   phones_h='Beş tema, beş ayrı dünya',
@@ -195,7 +196,7 @@ def render(name, d):
     out = R / 'public' / d['path'].strip('/') / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s); print(d['path'])
 
-for lang, d in HOME.items(): render('index.html', dict(d, lang=lang, footer=footer(lang)))
+for lang, d in HOME.items(): render('index.html', dict(d, lang=lang, app_store=APP_STORE, footer=footer(lang)))
 for path, d in DOCS.items():
     en = d['lang'] == 'en'
     sw = f'<a class="lang" href="{d["other"]}" lang="{"tr" if en else "en"}">{"Türkçe" if en else "English"}</a>' if d['other'] else ''
