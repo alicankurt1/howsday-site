@@ -3,7 +3,13 @@
 Çalıştır: python3 build.py   (bağımlılık yok)"""
 import json, pathlib
 R = pathlib.Path(__file__).parent
-APP_STORE = 'https://apps.apple.com/app/howsday/id6848095519'  # ülke yazılmaz: herkes kendi mağazasına gider
+# Ülkesiz adres iPhone'da mağaza uygulamasını, bilgisayarda ABD sayfasını açar; Türkçe sayfa ayrıca istenir.
+APP_STORE = {'en': 'https://apps.apple.com/app/howsday/id6848095519',
+             'tr': 'https://apps.apple.com/tr/app/howsday/id6848095519?l=tr'}
+# Dili Türkçe olan ya da Türkiye'den gelen ziyaretçi doğrudan Türkçe sayfaya gider.
+# Site içinden gelen (English'e dokunan) yönlendirilmez; hiçbir şey kaydedilmez.
+TO_TR = '''<script>try{if(!document.referrer.startsWith(location.origin+'/')&&(navigator.languages.some(l=>/^tr\\b/i.test(l))||Intl.DateTimeFormat().resolvedOptions().timeZone==='Europe/Istanbul'))location.replace('/tr/'+location.search+location.hash)}catch(e){}</script>
+'''
 MAIL = '<a href="mailto:support@howsday.app">support@howsday.app</a>'
 C = dict(calm='#9ed9c3', exc='#ff9e6b', proud='#ffd36b', grat='#f4a6c8')
 
@@ -196,7 +202,7 @@ def render(name, d):
     out = R / 'public' / d['path'].strip('/') / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s); print(d['path'])
 
-for lang, d in HOME.items(): render('index.html', dict(d, lang=lang, app_store=APP_STORE, footer=footer(lang)))
+for lang, d in HOME.items(): render('index.html', dict(d, lang=lang, app_store=APP_STORE[lang], to_tr=TO_TR if lang == 'en' else '', footer=footer(lang)))
 for path, d in DOCS.items():
     en = d['lang'] == 'en'
     sw = f'<a class="lang" href="{d["other"]}" lang="{"tr" if en else "en"}">{"Türkçe" if en else "English"}</a>' if d['other'] else ''
