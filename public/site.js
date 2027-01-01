@@ -112,6 +112,14 @@ const phone = $('#phone'), steps = {}, sent = [];
 for (const k of ['ask', 'feel', 'done', 'month']) steps[k] = $('.step.' + k, phone);
 const film = $('video', steps.month);
 let later = 0;
+// Kitaplık: her gün yeni bir söz. Üç kitap sırayla gelir; seçim yalnız tarihe bağlıdır, hiçbir şey kaydedilmez.
+const books = JSON.parse($('#quotes').textContent), t0 = new Date();
+const today = Math.floor(Date.UTC(t0.getFullYear(), t0.getMonth(), t0.getDate()) / 864e5);
+function fillQuote(card, book, kind, n) {
+  const [text, author] = book[kind][n % book[kind].length];
+  $('strong', card).textContent = book.name; $('p', card).textContent = text; $('cite', card).textContent = author;
+}
+document.querySelectorAll('.books .quote').forEach((card, i) => fillQuote(card, books[i], 'plus', today));
 const show = name => { for (const k in steps) steps[k].hidden = k !== name; phone.dataset.step = name; steps.ask.classList.remove('busy', 'short'); };
 // Işıkların göğe yerleşeceği yerler (ekran oranı); telefonun ve yazının üstüne gelmez.
 const WIDE = [[.54,.15],[.93,.2],[.47,.1],[.9,.52],[.55,.4],[.95,.36],[.5,.27],[.91,.09],[.56,.6]];
@@ -130,11 +138,12 @@ function choose(kind) {
       if (sent.length >= WIDE.length) sent.shift();
       const used = sent.map(l => l.spot), spot = WIDE.findIndex((_, i) => !used.includes(i));
       sent.push({ ...f, spot, x0: (r.left + r.width / 2) / innerWidth, y0: (r.top + r.height / 2 + scrollY) / innerHeight, born: now() });
-      $('.line', steps.done).textContent = f.line; show('done'); redrawStill();
+      $('.line', steps.done).textContent = f.line;
+      fillQuote($('.quote', steps.done), books[today % books.length], kind, Math.floor(today / books.length)); show('done'); redrawStill();
       clearTimeout(later); later = setTimeout(() => {
         if (!film.src) film.src = film.dataset.src;
         film.currentTime = 0; show('month'); if (calm) film.controls = true; else film.play().catch(() => {});
-      }, 5200);
+      }, 7500);
     });
   }
   show('feel'); $('button', box).focus({ preventScroll: true, focusVisible: false });

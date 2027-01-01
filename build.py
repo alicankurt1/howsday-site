@@ -19,6 +19,14 @@ def feelings(plus, minus):
         'minus': [dict(name=n, line=l, phase=p) for (n, l), p in zip(minus, (.24, .5, .76, 1))],
     }, ensure_ascii=False)
 
+# Kitaplık sözleri: uygulamadaki paketten alınmış bir seçki (kitap başına on iyi, on zor gün sözü).
+# Hangisinin görüneceğini site.js tarihe göre seçer; burada yazılan ilk söz yalnız JavaScript kapalıyken kalır.
+BOOKS = json.loads((R / 'src' / 'quotes.json').read_text())
+def quotes(lang):
+    return json.dumps([dict(name=b['name'][lang], plus=[q[lang] for q in b['good']], minus=[q[lang] for q in b['hard']]) for b in BOOKS], ensure_ascii=False)
+def book_cards(lang):
+    return '\n      '.join(f'<li><div class="tome" data-book="{b["id"]}" aria-hidden="true"><canvas></canvas><div class="volume"><i class="page"></i><i class="leaf"></i><span class="cover" style="background-image:url(/assets/book-{b["id"]}.jpg)">{b["name"][lang]}</span></div></div><div class="quote"><strong>{b["name"][lang]}</strong><p>{b["good"][0][lang][0]}</p><cite>{b["good"][0][lang][1]}</cite></div></li>' for b in BOOKS)
+
 HOME = {
  'en': dict(
   path='/', other_path='/tr/', other_lang='tr', other_name='Türkçe', privacy_path='/privacy/',
@@ -41,6 +49,9 @@ HOME = {
   alt_raid='Raid theme: a sword closes the day in a pixel world, and companions gather around the camp fire',
   alt_newyear='New Year theme: a gift opens in front of the tree, and sleighs carry the month’s gifts past the moon',
   alt_sky='Howsday on iPhone: the stars of a month join into a stag',
+  books_h='A quote for your evening',
+  books_p='Add a book to your library and a new quote joins your card each evening, chosen for a good day or a hard one. Books are sold separately: buy once, keep them for good.',
+  books_soon='Coming with version 1.1', books_today='Today’s quotes',
   yours_p='We never see your days. No account, no ads, no tracking.', yours_link='Privacy policy',
   pass_='This too shall pass.',
   feelings=feelings(
@@ -69,6 +80,9 @@ HOME = {
   alt_raid='Raid teması: piksel dünyada gün kılıçla kapanıyor, yoldaşlar kamp ateşinin çevresinde toplanıyor',
   alt_newyear='Yılbaşı teması: ağacın önünde bir hediye açılıyor, kızaklar ayın hediyelerini gökyüzünde taşıyor',
   alt_sky='iPhone’da Howsday: bir ayın yıldızları geyik figüründe birleşiyor',
+  books_h='Akşamına bir söz',
+  books_p='Kitaplığına bir kitap ekle, her akşam kartına yeni bir söz gelsin. İyi günün sözü başka, zor günün sözü başka. Kitaplar ayrı satılır: bir kez alırsın, hep senin olur.',
+  books_soon='1.1 sürümüyle geliyor', books_today='Bugünün sözleri',
   yours_p='Günlerini biz görmeyiz. Hesap yok, reklam yok, takip yok.', yours_link='Gizlilik politikası',
   pass_='Gün biter, ışığı kalır.',
   feelings=feelings(
@@ -88,7 +102,7 @@ def footer(lang):
 OWNER = 'Alican Kurt'
 DOCS = {
  '/privacy/': dict(lang='en', other='/tr/privacy/', title='Privacy', desc='What Howsday stores, and what it never sends us.', body=f'''
-<p class="date">Effective December 22, 2026</p>
+<p class="date">Effective January 1, 2027</p>
 <p>Howsday is made by {OWNER}. In short: your days, feelings and notes stay on your iPhone, or in your own iCloud if you turn on backup. We never receive them.</p>
 <h2>What the app stores</h2>
 <p>The app saves whether each day was good or hard, the feeling you picked, any note you write, the date, and your settings. All of it is kept on your device. There is no account, and the app does not send this information to us.</p>
@@ -97,10 +111,12 @@ DOCS = {
 <p>If you back up your whole iPhone with iCloud or a computer, the app’s data may be part of that backup. Apple handles both under its own privacy policy, and we cannot open them.</p>
 <h2>New lines</h2>
 <p>From time to time the app checks howsday.app for new evening lines and downloads them. It asks everyone for the same file and sends nothing about you, your days or your feelings. As with any download, our hosting provider, GitHub, sees your IP address.</p>
+<h2>Sharing a card</h2>
+<p>If you tap Share, the app makes a picture of your day, month or year on your iPhone and hands it to the app you pick, or saves it to your photos. The picture shows your feelings and day counts, never your notes. Nothing is shared unless you choose to, and the picture does not come to us. Once you share it, the other app’s own policy applies.</p>
 <h2>What we don’t do</h2>
 <ul><li>We show no ads.</li><li>We use no analytics or tracking tools, in the app or on this site.</li><li>We do not sell or share personal data.</li></ul>
 <h2>Purchases</h2>
-<p>Themes are bought through Apple. Apple processes the payment; we never see your card or your name. Apple gives us sales figures that do not identify you.</p>
+<p>Themes and books are bought through Apple. Apple processes the payment; we never see your card or your name. Apple gives us sales figures that do not identify you.</p>
 <h2>Reminders</h2>
 <p>If you turn on the evening reminder, your iPhone schedules it by itself. Nothing is sent to a server.</p>
 <h2>This website</h2>
@@ -114,7 +130,7 @@ DOCS = {
 <h2>Changes</h2>
 <p>If this policy changes, we update this page and the date at the top. If the app ever starts handling your days differently, we will tell you in the app first.</p>'''),
  '/tr/privacy/': dict(lang='tr', other='/privacy/', title='Gizlilik', desc='Howsday neyi saklar, neyi bize hiç göndermez.', body=f'''
-<p class="date">Yürürlük tarihi: 22 Aralık 2026</p>
+<p class="date">Yürürlük tarihi: 1 Ocak 2027</p>
 <p>Howsday’i geliştiren: {OWNER}. Kısaca: günlerin, duyguların ve notların iPhone’unda, yedeği açarsan bir de kendi iCloud’unda durur. Bize hiç ulaşmaz.</p>
 <h2>Uygulamanın sakladıkları</h2>
 <p>Uygulama her günün iyi mi zor mu geçtiğini, seçtiğin duyguyu, yazdıysan notunu, tarihi ve ayarlarını kaydeder. Bunların hepsi cihazında durur. Hesap yoktur; uygulama bu bilgileri bize göndermez.</p>
@@ -123,10 +139,12 @@ DOCS = {
 <p>iPhone’unun tamamını iCloud’a ya da bilgisayara yedekliyorsan uygulamanın verileri de o yedeğin içinde olabilir. İkisini de Apple kendi gizlilik politikasına göre işler, biz açamayız.</p>
 <h2>Yeni sözler</h2>
 <p>Uygulama ara sıra howsday.app’te yeni akşam sözleri var mı diye bakar, varsa indirir. Herkes için aynı dosyayı ister; seninle, günlerinle ya da duygularınla ilgili hiçbir şey göndermez. Her indirmede olduğu gibi barındırma hizmetimiz GitHub, IP adresini görür.</p>
+<h2>Kart paylaşmak</h2>
+<p>Paylaş’a basarsan uygulama gününün, ayının ya da yılının görselini iPhone’unda hazırlar; seçtiğin uygulamaya verir ya da fotoğraflarına kaydeder. Görselde hislerin ve gün sayıların bulunur, notların hiç bulunmaz. Sen istemeden hiçbir şey paylaşılmaz, görsel bize gelmez. Paylaştıktan sonra o uygulamanın kendi politikası geçerlidir.</p>
 <h2>Yapmadıklarımız</h2>
 <ul><li>Reklam göstermeyiz.</li><li>Uygulamada da bu sitede de analiz ya da takip aracı kullanmayız.</li><li>Kişisel veri satmaz, paylaşmayız.</li></ul>
 <h2>Satın almalar</h2>
-<p>Temalar Apple üzerinden satın alınır. Ödemeyi Apple işler; kartını da adını da görmeyiz. Apple bize yalnızca kimliğini belli etmeyen satış rakamları verir.</p>
+<p>Temalar ve kitaplar Apple üzerinden satın alınır. Ödemeyi Apple işler; kartını da adını da görmeyiz. Apple bize yalnızca kimliğini belli etmeyen satış rakamları verir.</p>
 <h2>Hatırlatmalar</h2>
 <p>Akşam hatırlatmasını açarsan bunu iPhone’un kendisi zamanlar. Hiçbir sunucuya bir şey gitmez.</p>
 <h2>Bu site</h2>
@@ -202,7 +220,7 @@ def render(name, d):
     out = R / 'public' / d['path'].strip('/') / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True); out.write_text(s); print(d['path'])
 
-for lang, d in HOME.items(): render('index.html', dict(d, lang=lang, app_store=APP_STORE[lang], to_tr=TO_TR if lang == 'en' else '', footer=footer(lang)))
+for lang, d in HOME.items(): render('index.html', dict(d, lang=lang, app_store=APP_STORE[lang], to_tr=TO_TR if lang == 'en' else '', footer=footer(lang), quotes=quotes(lang), book_cards=book_cards(lang)))
 for path, d in DOCS.items():
     en = d['lang'] == 'en'
     sw = f'<a class="lang" href="{d["other"]}" lang="{"tr" if en else "en"}">{"Türkçe" if en else "English"}</a>' if d['other'] else ''

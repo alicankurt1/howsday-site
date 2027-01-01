@@ -65,7 +65,7 @@
             <h2 data-plus="{{feel_plus}}" data-minus="{{feel_minus}}"></h2>
             <div class="choices"></div>
           </div>
-          <div class="step done" hidden aria-live="polite"><p class="line"></p></div>
+          <div class="step done" hidden aria-live="polite"><p class="line"></p><div class="quote"><strong></strong><p></p><cite></cite></div></div>
           <div class="step month" hidden>
             <video muted playsinline preload="none" poster="/assets/app-sky-{{lang}}.jpg" data-src="/assets/app-sky-{{lang}}.mp4" aria-label="{{alt_sky}}"></video>
             <button class="again">{{again}}</button>
@@ -103,6 +103,15 @@
     </div>
   </section>
 
+  <section class="books">
+    <h2>{{books_h}}</h2>
+    <p class="pitch">{{books_p}}</p>
+    <p class="soon">{{books_soon}}</p>
+    <ul aria-label="{{books_today}}">
+      {{book_cards}}
+    </ul>
+  </section>
+
   <section class="end">
     <img class="appicon" src="/assets/app-icon.jpg" width="96" height="96" alt="" loading="lazy">
     <p class="pass">{{pass}}</p>
@@ -112,6 +121,8 @@
 
 {{footer}}
 <script id="feelings" type="application/json">{{feelings}}</script>
+<script id="quotes" type="application/json">{{quotes}}</script>
 <script src="/site.js" defer></script>
+<script src="/books.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,635 @@
+[
+{
+ "id": "sufism",
+ "name": {
+  "en": "Sufism",
+  "tr": "Tasavvuf"
+ },
+ "good": [
+  {
+   "en": [
+    "Whoever trusts in God is guarded and lifted up.",
+    "Howsday"
+   ],
+   "tr": [
+    "Kim Allah’a güvenirse, O onu korur ve yüceltir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Honesty and plenty are a door that eases the heart.",
+    "Howsday"
+   ],
+   "tr": [
+    "Doğruluk ve bereket, kalbi ferahlatan bir kapıdır.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "The heart finds peace in noticing what it has been given.",
+    "Howsday"
+   ],
+   "tr": [
+    "Gönüllerin huzuru, verilen nimetin farkına varmaktadır.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "One small word of thanks opens the way to plenty.",
+    "Howsday"
+   ],
+   "tr": [
+    "Küçük bir şükür cümlesi, büyük bir bereket açar.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Joy grows when shared, and takes root when you give thanks for it.",
+    "Howsday"
+   ],
+   "tr": [
+    "Sevinç paylaşıldıkça çoğalır, hamd edildikçe kökleşir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "A day that went well is savings for tomorrow’s patience.",
+    "Howsday"
+   ],
+   "tr": [
+    "İyi geçen bir gün, yarınki sabrın sermayesidir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "When your intention is clear, your road lights up too.",
+    "Howsday"
+   ],
+   "tr": [
+    "Niyetin berraksa, yolun da aydınlanır.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Peace is not the absence of noise; it is the heart’s consent.",
+    "Howsday"
+   ],
+   "tr": [
+    "Huzur, gürültünün yokluğu değil, kalbin razı olmasıdır.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "A smile is one of the simplest gifts.",
+    "Howsday"
+   ],
+   "tr": [
+    "Gülümsemek, en sade sadakalardan biridir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Plenty is the more you can see in the little.",
+    "Howsday"
+   ],
+   "tr": [
+    "Bereket, azın içinde görülen fazlalıktır.",
+    "Howsday"
+   ]
+  }
+ ],
+ "hard": [
+  {
+   "en": [
+    "A tired heart rests not in sleep but in letting go.",
+    "Howsday"
+   ],
+   "tr": [
+    "Gönül yorgunluğu uykuyla değil, teslimiyetle dinlenir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "If the journey tires you, stop; catch your breath, then go on.",
+    "Howsday"
+   ],
+   "tr": [
+    "Yolculukta yorulursan dur; nefesini topla ve öyle devam et.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "To mend a broken heart is to open a new door.",
+    "Howsday"
+   ],
+   "tr": [
+    "Kırılan bir kalbi onarmak, yeni bir kapı açmaktır.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Whoever takes shelter in the night is ready for the light of morning.",
+    "Howsday"
+   ],
+   "tr": [
+    "Geceye sığınan, sabahın nuruna da hazır olur.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Patience is not waiting in silence; it is keeping hope alive.",
+    "Howsday"
+   ],
+   "tr": [
+    "Sabır, sessizce beklemek değil; umudu diri tutmaktır.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "What is meant for you will find you; rushing only tires you.",
+    "Howsday"
+   ],
+   "tr": [
+    "Nasibinde olan seni bulur; telaşın yalnızca yorar.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Forgiving lightens your own load first.",
+    "Howsday"
+   ],
+   "tr": [
+    "Affetmek, önce kendi yükünü hafifletir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "You cannot change the wind, but you can trim your sail.",
+    "Howsday"
+   ],
+   "tr": [
+    "Rüzgarın yönünü değiştiremezsin; yelkenini dengeleyebilirsin.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "As long as you keep your inner calm, nothing outside can lessen you.",
+    "Howsday"
+   ],
+   "tr": [
+    "İçindeki sükuneti koruduğun sürece dışarısı seni eksiltmez.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Sorrow is a guest too; when its time is up, it leaves by the door.",
+    "Howsday"
+   ],
+   "tr": [
+    "Dert de misafirdir; vakti dolunca kapıdan çıkar.",
+    "Howsday"
+   ]
+  }
+ ]
+},
+{
+ "id": "philosophy",
+ "name": {
+  "en": "Philosophy",
+  "tr": "Felsefe"
+ },
+ "good": [
+  {
+   "en": [
+    "Count each day as a life of its own.",
+    "Seneca"
+   ],
+   "tr": [
+    "Her günü ayrı bir hayat say.",
+    "Seneca"
+   ]
+  },
+  {
+   "en": [
+    "While there is life, there is happiness.",
+    "Leo Tolstoy"
+   ],
+   "tr": [
+    "Hayat oldukça mutluluk da vardır.",
+    "Lev Tolstoy"
+   ]
+  },
+  {
+   "en": [
+    "Someone at peace with themselves is not alone, even in a crowd.",
+    "Howsday"
+   ],
+   "tr": [
+    "Kendiyle barışık olan kimse, kalabalıkta da yalnız değildir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "A calm mind is the best filter for a complicated day.",
+    "Howsday"
+   ],
+   "tr": [
+    "Sakin bir zihin, karmaşık bir günün en güçlü filtresidir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "You can love a good day without trying to make it last.",
+    "Howsday"
+   ],
+   "tr": [
+    "Güzel bir günü, uzatmaya çalışmadan da sevebilirsin.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Hope is not knowing how it ends; it is leaving room for what could be.",
+    "Howsday"
+   ],
+   "tr": [
+    "Umut, sonucu bilmek değil; ihtimale yer vermektir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "To notice a good moment is to live it twice.",
+    "Howsday"
+   ],
+   "tr": [
+    "İyi bir anı fark etmek, onu iki kez yaşamaktır.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "A day lived close to your values tires you less inside.",
+    "Howsday"
+   ],
+   "tr": [
+    "Değerlerine yakın yaşadığın gün, içini daha az yorar.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Happiness is often not where you look for it, but where you linger.",
+    "Howsday"
+   ],
+   "tr": [
+    "Mutluluk çoğu zaman aradığın yerde değil, oyalandığın yerdedir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Being in the flow is the healthiest way to spend time.",
+    "Howsday"
+   ],
+   "tr": [
+    "Akışta kalmak, zamanı en sağlıklı tüketme biçimidir.",
+    "Howsday"
+   ]
+  }
+ ],
+ "hard": [
+  {
+   "en": [
+    "People are disturbed not by events, but by the meaning they give them.",
+    "Epictetus"
+   ],
+   "tr": [
+    "İnsanları sarsan olaylar değil, olaylara yükledikleri anlamlardır.",
+    "Epiktetos"
+   ]
+  },
+  {
+   "en": [
+    "We suffer more in imagination than in reality.",
+    "Seneca"
+   ],
+   "tr": [
+    "Acıyı hayal gücümüzde, gerçekte olduğundan daha çok büyütürüz.",
+    "Seneca"
+   ]
+  },
+  {
+   "en": [
+    "What progress have I made? I have begun to be a friend to myself.",
+    "Seneca, quoting Hecato"
+   ],
+   "tr": [
+    "Ne ilerleme mi kaydettim? Kendime dost olmaya başladım.",
+    "Seneca (Hekaton’dan aktararak)"
+   ]
+  },
+  {
+   "en": [
+    "The greatest thing in the world is to know how to belong to yourself.",
+    "Michel de Montaigne"
+   ],
+   "tr": [
+    "Dünyadaki en büyük şey, kendine ait olmayı bilmektir.",
+    "Michel de Montaigne"
+   ]
+  },
+  {
+   "en": [
+    "What good does it do to run out to meet your pain?",
+    "Seneca"
+   ],
+   "tr": [
+    "Acına önden koşmanın ne faydası var?",
+    "Seneca"
+   ]
+  },
+  {
+   "en": [
+    "Perhaps one day it will be a joy to remember even this.",
+    "Virgil"
+   ],
+   "tr": [
+    "Belki bir gün bunları hatırlamak bile hoş gelecek.",
+    "Vergilius"
+   ]
+  },
+  {
+   "en": [
+    "If things are hard now, they will not always be so.",
+    "Horace"
+   ],
+   "tr": [
+    "Şimdi zorsa, hep böyle kalmayacak.",
+    "Horatius"
+   ]
+  },
+  {
+   "en": [
+    "Let everything happen to you: beauty and terror.",
+    "Rainer Maria Rilke"
+   ],
+   "tr": [
+    "Her şeyin olmasına izin ver: güzelliğin de dehşetin de.",
+    "Rainer Maria Rilke"
+   ]
+  },
+  {
+   "en": [
+    "Come what come may, time and the hour runs through the roughest day.",
+    "William Shakespeare"
+   ],
+   "tr": [
+    "Ne olursa olsun, zaman en çetin günün de içinden geçer.",
+    "William Shakespeare"
+   ]
+  },
+  {
+   "en": [
+    "Finish every day and be done with it. You have done what you could.",
+    "Ralph Waldo Emerson"
+   ],
+   "tr": [
+    "Her günü bitir ve geride bırak. Elinden geleni yaptın.",
+    "Ralph Waldo Emerson"
+   ]
+  }
+ ]
+},
+{
+ "id": "motivation",
+ "name": {
+  "en": "Motivation",
+  "tr": "Motivasyon"
+ },
+ "good": [
+  {
+   "en": [
+    "Whoever has begun has half the work done.",
+    "Horace"
+   ],
+   "tr": [
+    "Başlayan, işin yarısını yapmıştır.",
+    "Horatius"
+   ]
+  },
+  {
+   "en": [
+    "You don’t need a big reason to celebrate a day that went well.",
+    "Howsday"
+   ],
+   "tr": [
+    "İyi giden bir günü kutlamak için büyük bir sebep gerekmez.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Big leaps are rare; the real difference comes from small steps repeated.",
+    "Howsday"
+   ],
+   "tr": [
+    "Büyük sıçramalar nadirdir; asıl farkı tekrarlanan küçük adımlar yaratır.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "What comes easily today is something you once worked on.",
+    "Howsday"
+   ],
+   "tr": [
+    "Bugün kolay gelen şey, bir zamanlar çalıştığın şeydi.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Sharing what you know is learning it once more.",
+    "Howsday"
+   ],
+   "tr": [
+    "Bildiğini paylaşmak, onu bir kez daha öğrenmektir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Raising your own standards is the cleanest way to quiet the noise.",
+    "Howsday"
+   ],
+   "tr": [
+    "Kendi standartlarını yükseltmek, gürültüyü susturmanın en temiz yoludur.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Giving your work time brings more than rushing it.",
+    "Howsday"
+   ],
+   "tr": [
+    "Emeğine zaman tanımak, onu aceleye getirmekten daha çok kazandırır.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "A small prototype shows more truth than a perfect plan.",
+    "Howsday"
+   ],
+   "tr": [
+    "Küçük bir prototip, mükemmel bir plandan daha fazla gerçeği gösterir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Success is not one day’s victory; it is the sum of dull repetitions.",
+    "Howsday"
+   ],
+   "tr": [
+    "Başarı, tek bir günün zaferi değil; sıkıcı tekrarların toplamıdır.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Time spent on work you enjoy is never wasted.",
+    "Howsday"
+   ],
+   "tr": [
+    "Zevk aldığın işe ayırdığın zaman, boşa geçmiş sayılmaz.",
+    "Howsday"
+   ]
+  }
+ ],
+ "hard": [
+  {
+   "en": [
+    "Coming back to the table even after a hard day builds character.",
+    "Howsday"
+   ],
+   "tr": [
+    "Zor bir günün ardından bile masaya geri dönmek karakter inşa eder.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Work that moves slowly is still moving.",
+    "Howsday"
+   ],
+   "tr": [
+    "Yavaş giden bir iş de gidiyor demektir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "The skill you struggle with today may be your advantage tomorrow.",
+    "Howsday"
+   ],
+   "tr": [
+    "Bugün zorlandığın beceri, yarınki avantajın olabilir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Study your losses, but don’t pin them to who you are.",
+    "Howsday"
+   ],
+   "tr": [
+    "Kayıpları analiz et, ama kimliğine yapıştırma.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Even when progress is invisible, the roots may be growing deeper.",
+    "Howsday"
+   ],
+   "tr": [
+    "İlerleme görünmez olduğunda bile kökler derinleşiyor olabilir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "An unfinished list does not make you an unfinished person.",
+    "Howsday"
+   ],
+   "tr": [
+    "Yarım kalan bir liste, yarım kalmış bir insan demek değildir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "Admitting that it’s hard is the most honest way to begin.",
+    "Howsday"
+   ],
+   "tr": [
+    "Zor olduğunu kabul etmek, başlamanın en dürüst halidir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "A job that looks big is less daunting once you break it into pieces.",
+    "Howsday"
+   ],
+   "tr": [
+    "Büyük görünen bir iş, parçalara ayrıldığında gözünü daha az korkutur.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "One hard session is no reason to throw away the whole program.",
+    "Howsday"
+   ],
+   "tr": [
+    "Zor bir seans, tüm programı çöpe atmak için sebep değildir.",
+    "Howsday"
+   ]
+  },
+  {
+   "en": [
+    "If the old way didn’t work, it’s time for one you haven’t tried.",
+    "Howsday"
+   ],
+   "tr": [
+    "Eski yöntem işe yaramadıysa, sıra denenmemiş olandadır.",
+    "Howsday"
+   ]
+  }
+ ]
+}
+]
