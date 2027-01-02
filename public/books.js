@@ -1,5 +1,5 @@
 // Kitaplık bölümündeki kitaplar: uygulamadaki satın alma kutlamasının aynısı (BookCelebration.swift).
-// Kapak açılır, sayfalardan ışık yükselir: Tasavvuf'ta sarmal, Felsefe'de ampul, Motivasyon'da adımlar.
+// Kapak açılır, sayfalardan ışık yükselir: Tasavvuf'ta sarmal, Felsefe'de labirent, Motivasyon'da adımlar.
 // Yalnızca görünen sahne çizilir; hareketi azalt seçiliyse tek durağan kare kalır.
 (() => {
 'use strict';
@@ -47,13 +47,13 @@ function whirl(c, W, H, mid, bw, e) {
   }
 }
 
-/* ---------- Felsefe: ışıktan çizilip yanan ampul ---------- */
-const bez = (p, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t;
-  return [0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); });
-const SIDE = [...bez([[-.3, .76], [-.32, .38], [-.8, .26], [-.8, -.2]]), ...bez([[-.8, -.2], [-.8, -.64], [-.44, -1], [0, -1]]).slice(1)];
-const WHOLE = [...SIDE, ...SIDE.map(([x, y]) => [-x, y]).reverse()];
-const WIRE = [[-.13, .72], ...Array.from({ length: 61 }, (_, i) => { const t = i / 60, a = t * 4 * TAU; return [-.3 + .6 * t + .045 * Math.sin(a), .02 - .075 * (1 - Math.cos(a))]; }), [.13, .72]];
-const CAP = [[.3, .8], [.29, .91], [.25, 1.02], [.13, 1.12]];
+/* ---------- Felsefe: küçük bir ışığın yolunu bulup ortasını aydınlattığı labirent ---------- */
+// Halkalar (yarıçap, kapının açısı) dıştan içe ve koridorları kesen duvarların açısı; derece, 90 aşağısı.
+const RINGS = [[1, 90], [.76, 290], [.52, 140], [.28, -30]], BARS = [55, 20, 215], DOOR = .22, DEG = Math.PI / 180;
+const polar = (r, deg) => [Math.cos(deg * DEG) * r, Math.sin(deg * DEG) * r];
+const arc = (r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => polar(r, a + (b - a) * i / n));
+const WALLS = RINGS.map(([r, door]) => { const half = DOOR / 2 / r / DEG; return arc(r, door + half, door + 360 - half, 120); });
+const WALK = [polar(1.12, 90), ...BARS.flatMap((_, i) => arc((RINGS[i][0] + RINGS[i + 1][0]) / 2, RINGS[i][1], RINGS[i + 1][1], 60)), [0, 0]];
 // Çizginin baştan verilen oranı kadarı.
 function part(points, share) {
   const len = [0]; for (let i = 1; i < points.length; i++) len.push(len[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
@@ -64,53 +64,47 @@ function part(points, share) {
   }
   return out;
 }
-function bulb(c, W, H, mid, bw, e) {
-  const S = Math.min(W * .27, H * .122), m = { x: mid.x, y: H * .185 }, heart = { x: m.x, y: m.y - S * .16 };
-  const lit = step(e, 2.1, .5), flash = lit * (1 - step(e, 2.45, .9)), breath = lit * (.94 + .06 * Math.sin(e * 2.2));
-  const put = (pts, sx = 1) => pts.map(([x, y]) => [m.x + x * S * sx, m.y + y * S]);
-  const trace = pts => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); };
-  const glow = (pts, col, w, a) => { trace(pts); for (const [k, s] of [[5.5, .1], [3, .2], [1.5, .6]]) { c.lineWidth = w * k; c.strokeStyle = css(col, a * s); c.stroke(); } c.lineWidth = w * .6; c.strokeStyle = css(WHITE, a * .85); c.stroke(); };
-  const edge = (pts, w, a, hot) => { if (lit < 1) glow(pts, BLUE, w, a * (1 - lit)); if (lit > 0) glow(pts, hot, w, a * lit); };
+function maze(c, W, H, mid, bw, e) {
+  const S = Math.min(W * .29, H * .12), m = { x: mid.x, y: H * .185 }, GO = .85, END = 2.7;
+  const lit = step(e, END, .45), flash = lit * (1 - step(e, END + .3, .9)), breath = lit * (.94 + .06 * Math.sin(e * 2.2));
+  const put = pts => pts.map(([x, y]) => [m.x + x * S, m.y + y * S]);
+  const trace = lines => { c.beginPath(); for (const pts of lines) pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); };
+  const glow = (lines, col, w, a) => { trace(lines); for (const [k, s] of [[5.5, .1], [3, .2], [1.5, .6]]) { c.lineWidth = w * k; c.strokeStyle = css(col, a * s); c.stroke(); } c.lineWidth = w * .6; c.strokeStyle = css(WHITE, a * .85); c.stroke(); };
   c.lineCap = c.lineJoin = 'round';
   for (let i = 0; i < 36; i++) {
     const rise = step(e, noise(i, 7) * .8, 1.4), x = W * noise(i, 4), y = H * .4 * noise(i, 5);
     light(c, mid.x + (x - mid.x) * rise, mid.y + (y - mid.y) * rise, .8 + noise(i, 6), BLUE, rise * (.35 + .25 * Math.sin(e * 2 + i)));
   }
-  if (lit > 0) {
-    const reach = S * (2.5 + .5 * flash);
-    c.fillStyle = radial(c, heart.x, heart.y, 0, reach, [[0, css(WARM, .55 * breath)], [.4, css(AMBER, .22 * breath)], [1, css(AMBER, 0)]]);
-    c.beginPath(); c.arc(heart.x, heart.y, reach, 0, TAU); c.fill();
-    for (let r = 0; r < 14; r++) {
-      const a = r / 14 * TAU + e * .07, inner = S * 1.02, outer = S * (r % 2 ? 1.42 : 1.72) * (.75 + .25 * lit), down = Math.max(0, Math.sin(a)), k = (.5 + .3 * flash) * breath * (1 - down * down);
-      c.strokeStyle = radial(c, heart.x, heart.y, inner, outer, [[0, css(WARM, k)], [1, css(WARM, 0)]]); c.lineWidth = 2.4;
-      c.beginPath(); c.moveTo(heart.x + Math.cos(a) * inner, heart.y + Math.sin(a) * inner); c.lineTo(heart.x + Math.cos(a) * outer, heart.y + Math.sin(a) * outer); c.stroke();
-    }
-  }
-  for (let i = 0; i < 26; i++) {
-    const age = (e - i / 26 * 1.9) / .95; if (age <= 0 || age >= 1) continue;
+  for (let i = 0; i < 20; i++) {
+    const age = (e - i / 20 * 1.1) / .8; if (age <= 0 || age >= 1) continue;
     const y0 = mid.y - bw * .3;
-    light(c, mid.x + Math.sin(age * TAU + i * 2.4) * bw * .28 * (1 - age), y0 + (m.y + S * 1.1 - y0) * age, 1.6 + 1.6 * noise(i, 3), i % 3 ? BLUE : WARM, Math.sin(Math.PI * age));
+    light(c, mid.x + Math.sin(age * TAU + i * 2.4) * bw * .28 * (1 - age), y0 + (m.y + S - y0) * age, 1.6 + 1.6 * noise(i, 3), i % 3 ? BLUE : WARM, Math.sin(Math.PI * age));
   }
-  const drawn = step(e, .55, 1.1); if (drawn <= 0) return;
-  const inside = put(WHOLE);
-  trace(inside); c.closePath(); c.fillStyle = radial(c, heart.x, heart.y, 0, S, [[0, css(BLUE, .05 * drawn)], [1, css(BLUE, .2 * drawn)]]); c.fill();
-  if (lit > 0) { c.fillStyle = radial(c, heart.x, heart.y, 0, S * 1.05, [[0, css(WHITE, (.55 + .35 * flash) * breath)], [.35, css(WARM, .6 * breath)], [1, css(AMBER, .28 * breath)]]); c.fill(); }
-  for (const sx of [1, -1]) {
-    const line = part(put(SIDE, sx), drawn); edge(line, 2.2, 1, WARM);
-    if (drawn < 1) light(c, ...line.at(-1), 5, BLUE, 1);
+  if (lit > 0) {
+    const reach = S * (1.9 + .5 * flash);
+    c.fillStyle = radial(c, m.x, m.y, 0, reach, [[0, css(WARM, (.6 + .25 * flash) * breath)], [.45, css(AMBER, .26 * breath)], [1, css(AMBER, 0)]]);
+    c.beginPath(); c.arc(m.x, m.y, reach, 0, TAU); c.fill();
   }
-  c.strokeStyle = css(WHITE, .5 * step(e, 1.5, .5)); c.lineWidth = S * .055;
-  c.beginPath(); c.arc(m.x, m.y - .2 * S, .62 * S, 196 * Math.PI / 180, 238 * Math.PI / 180); c.stroke();
-  CAP.forEach(([half, y], i) => {
-    const k = step(e, 1.35 + i * .1, .3); if (k <= 0) return;
-    edge(put(Array.from({ length: 13 }, (_, j) => { const t = j / 12; return [half * k * (2 * t - 1), y + .12 * t * (1 - t)]; })), 3.2, .9 * k, WARM);
+  // Duvarlar kapılarından başlayıp karşıda kapanır; aydınlık içten dışa ulaştıkça maviden altına döner.
+  WALLS.forEach((wall, i) => {
+    const drawn = step(e, .3 + i * .1, .8); if (drawn <= 0) return;
+    const line = put(wall), lines = [part(line, drawn / 2), part([...line].reverse(), drawn / 2)];
+    const reach = i < BARS.length ? step(e, .9 + i * .1, .3) : 0;
+    if (reach > 0) lines.push(part(put([polar(RINGS[i][0], BARS[i]), polar(RINGS[i + 1][0], BARS[i])]), reach));
+    const warmed = step(e, END + (WALLS.length - 1 - i) * .1, .35);
+    if (warmed < 1) glow(lines, BLUE, 1.7, .85 * (1 - warmed));
+    if (warmed > 0) glow(lines, WARM, 1.9, warmed);
   });
-  const wire = step(e, 1.5, .6);
-  if (wire > 0) { edge(part(put(WIRE), wire), 1.8 + 1.2 * lit, .8 + .2 * lit, AMBER); light(c, m.x, m.y - S * .02, S * .13 * (1 + .8 * flash), WARM, breath); }
-  if (lit > 0) for (let i = 0; i < 30; i++) {
-    const even = i % 2 === 0, tilt = even ? .42 : -.42, a = i / 30 * TAU + e * (even ? .75 : -.6), r = S * (1.42 + .16 * noise(i, 8)) * (.6 + .4 * lit);
-    const x = Math.cos(a) * r, y = Math.sin(a) * r * .34, near = (Math.sin(a) + 1) / 2;
-    light(c, heart.x + x * Math.cos(tilt) - y * Math.sin(tilt), heart.y + x * Math.sin(tilt) + y * Math.cos(tilt), (1 + 1.5 * noise(i, 9)) * (.6 + .6 * near), i % 3 ? WARM : BLUE, lit * (.3 + .6 * near));
+  // Yürünen yol ılık bir iz bırakır, önünde ışığın kendisi gider.
+  const walked = step(e, GO, END - GO);
+  if (walked > 0) {
+    const trail = part(put(WALK), walked); trace([trail]);
+    for (const [w, a] of [[.2, .07], [.13, .12], [.07, .2], [.028, .6]]) { c.lineWidth = S * w; c.strokeStyle = css(w < .05 ? WARM : AMBER, a * (1 - .4 * lit)); c.stroke(); }
+    light(c, ...trail.at(-1), 5.5 + S * .11 * lit * (1 + .6 * flash), WARM, 1);
+  }
+  if (lit > 0) for (let i = 0; i < 26; i++) {
+    const a = i / 26 * TAU + e * (i % 2 ? -.12 : .16), r = S * (1 + (.16 + .42 * noise(i, 8)) * lit);
+    light(c, m.x + Math.cos(a) * r, m.y + Math.sin(a) * r, 1 + 1.5 * noise(i, 9), i % 3 ? WARM : BLUE, lit * (.45 + .35 * Math.sin(e * 1.7 + i * 1.9)));
   }
 }
 
@@ -135,7 +129,7 @@ function path(c, W, H, mid, bw, e) {
   }
 }
 
-const SCENES = { sufism: whirl, philosophy: bulb, motivation: path };
+const SCENES = { sufism: whirl, philosophy: maze, motivation: path };
 function draw(s, e) {
   const W = s.el.clientWidth, h = s.el.clientHeight, H = W * TALL, d = Math.min(devicePixelRatio || 1, 2), c = s.c;
   const cw = Math.round(W * (1 + 2 * SIDE_PAD) * d), ch = Math.round((h + W * TOP_PAD) * d);
